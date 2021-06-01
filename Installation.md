@@ -19,8 +19,16 @@ Compatibility:
 \* **WARNING**: Works on v. 20.9. It is not working properly on v. 21.3\
 \
 OpenMP model :arrow_right: for CPU multiprocessing only\
-OpenACC model :arrow_right: for GPU but it will fallback to CPU _(if GPU not found)_
+OpenACC model :arrow_right: for GPU but it will fall back to CPU _(if GPU not found)_
+
+## Installation
+1. Download [Gisola](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
+2. From Terminal:
+```bash
+cd main
+conda env create -f environment.yml
+```
 
 
 ## Test
-Evaluate setup by running a benchmark.
+Evaluate setup by running the benchmark.
