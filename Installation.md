@@ -10,6 +10,14 @@
 3. Install **NVIDIA HPC SDK**. Works on v. 20.9. \
 **WARNING**: it is not working properly on v. 21.3 for the OpenACC implementation
 
+Synopsis
+| APPLICATION        | GFORTRAN           | NVIDIA HPC SDK |
+| ------------- |:-------------:| :-----:|
+| Axitra      | OK | - |
+| ISOLA - OpenMP  | OK      |   OK |
+| ISOLA - OpenACC  | OK      |   OK* |
+
+* Works on v. 20.9. It is not working properly on v. 21.3
 
 https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads
 
