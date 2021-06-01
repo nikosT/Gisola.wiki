@@ -5,19 +5,22 @@
 
 ## Prerequisites
 
-1. Install **conda** ([guide](https://kaust-vislab.github.io/python-novice-gapminder/00-getting-started-with-conda/index.html)). Tested on v. 4.10.0
-2. Install **gfortran**. _Usually already install with the Linux OS._ Tested on v. 9.3.0
-3. Install **NVIDIA HPC SDK**. Works on v. 20.9. \
-**WARNING**: it is not working properly on v. 21.3 for the OpenACC implementation
+1. Install **conda** ([here](https://kaust-vislab.github.io/python-novice-gapminder/00-getting-started-with-conda/index.html)). Tested on v. 4.10.0
+2. Install **gfortran** ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 4.10.0 Tested on v. 9.3.0
+3. _(optional)_ Install **NVIDIA HPC SDK** ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
 
 Synopsis
 | APPLICATION        | GFORTRAN           | NVIDIA HPC SDK |
 | ------------- |:-------------:| :-----:|
 | Axitra      | OK | - |
 | ISOLA - OpenMP  | OK      |   OK |
-| ISOLA - OpenACC  | OK      |   OK* |
+| ISOLA - OpenACC  | -      |   OK* |
 
-* Works on v. 20.9. It is not working properly on v. 21.3
+\* **WARNING**: Works on v. 20.9. It is not working properly on v. 21.3\
+\
+OpenMP model :arrow_right: for CPU multiprocessing only\
+OpenACC model :arrow_right: for GPU but it will fallback to CPU _(if GPU not found)_
+
 
 https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads
 
