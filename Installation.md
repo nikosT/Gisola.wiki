@@ -22,7 +22,5 @@ OpenMP model :arrow_right: for CPU multiprocessing only\
 OpenACC model :arrow_right: for GPU but it will fallback to CPU _(if GPU not found)_
 
 
-https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads
-
 ## Test
 Evaluate setup by running a benchmark.
