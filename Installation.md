@@ -6,10 +6,10 @@
 ## Prerequisites
 
 1. Install **conda** ([here](https://kaust-vislab.github.io/python-novice-gapminder/00-getting-started-with-conda/index.html)). Tested on v. 4.10.0
-2. Install **gfortran** ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 4.10.0 Tested on v. 9.3.0
+2. Install **gfortran** ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0
 3. _(optional)_ Install **NVIDIA HPC SDK** ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
 
-Synopsis
+Compatibility:
 | APPLICATION        | GFORTRAN           | NVIDIA HPC SDK |
 | ------------- |:-------------:| :-----:|
 | Axitra      | OK | - |
