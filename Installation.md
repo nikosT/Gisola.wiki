@@ -23,11 +23,17 @@ OpenACC model :arrow_right: for GPU but it will fall back to CPU _(if GPU not fo
 
 ## Installation
 1. Download [Gisola](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
-2. From Terminal:
+2. Setup Python3 and packages on conda environment. From terminal run:
 ```bash
 cd main;
 conda env create -f environment.yml
 ```
+3. Compile our (modified) Axitra program:
+```bash
+cd greens;
+make
+```
+You should see now the **gr_xyz** executable
 
 
 ## Test
