@@ -25,7 +25,7 @@ OpenACC model :arrow_right: for GPU but it will fall back to CPU _(if GPU not fo
 1. Download [Gisola](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
 2. From Terminal:
 ```bash
-cd main
+cd main;
 conda env create -f environment.yml
 ```
 
