@@ -5,16 +5,16 @@
 
 ## Prerequisites
 
-1. Install **conda** ([here](https://kaust-vislab.github.io/python-novice-gapminder/00-getting-started-with-conda/index.html)). Tested on v. 4.10.0
-2. Install **gfortran** ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0
-3. _(optional)_ Install **NVIDIA HPC SDK** ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
+1. Install `conda` ([here](https://kaust-vislab.github.io/python-novice-gapminder/00-getting-started-with-conda/index.html)). Tested on v. 4.10.0
+2. Install `gfortran` ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0
+3. _(optional)_ Install `nvfortran` from the `NVIDIA HPC SDK` ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
 
 Compatibility:
-| APPLICATION        | GFORTRAN           | NVIDIA HPC SDK |
+| APPLICATION        | GFORTRAN           | NVFORTRAN |
 | ------------- |:-------------:| :-----:|
 | Axitra      | OK | - |
 | ISOLA - OpenMP  | OK      |   OK |
-| ISOLA - OpenACC  | -      |   OK* |
+| ISOLA - OpenACC  | -      |   OK * |
 
 \* **WARNING**: Works on v. 20.9. It is not working properly on v. 21.3\
 \
@@ -23,18 +23,25 @@ OpenACC model :arrow_right: for GPU but it will fall back to CPU _(if GPU not fo
 
 ## Installation
 1. Download [Gisola](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
-2. Setup Python3 and packages on conda environment. From terminal run:
+2. Setup Python3 and the associated packages on a conda environment. From the terminal run:
 ```bash
 cd main;
 conda env create -f environment.yml
 ```
-3. Compile our (modified) Axitra program:
+3. Compile our (modified) Axitra program using the `gfortran` compiler:
 ```bash
-cd greens;
+cd core/green;
 make
 ```
-You should see now the **gr_xyz** executable
+You should see now the `gr_xyz` executable
 
+4. Compile the enhanced version of ISOLA. Choose one MODEL option according to your preferences
+```bash
+cd core/inversion;
+make MODEL=openmp # uses gfortran - CPU only
+make MODEL=openacc # uses nvfortran - GPU with CPU fall back
+```
+If you choose the OpenACC model, before running the compilation be sure that the path to nvfortran is correct in the `core/inversion/Makefile`
 
 ## Test
 Evaluate setup by running the benchmark.
