@@ -42,9 +42,11 @@ You should see now the `gr_xyz` executable
 ```bash
 cd core/inversion;
 make MODEL=openmp # uses gfortran - CPU only
-make MODEL=openacc # uses nvfortran - GPU with CPU fall back
+make MODEL=openacc # uses nvfortran - GPU with CPU fallback
 ```
-If you choose the OpenACC model, before running the compilation be sure that the path to nvfortran is correct in the `core/inversion/Makefile`
+You should see now the `isola` executable
+
+Before running any of the compilations be sure that the paths to gfortran and/or nvfortran are correct inside the `core/green/Makefile` and the `core/inversion/Makefile`. Default values are set up.
 
 ## Test
 Evaluate setup by running the benchmark.
