@@ -15,8 +15,8 @@
     **WARNING**: Works on v. 20.9. It is not working properly on v. 21.3
 
 * Comments:
-    * OpenMP model :arrow_right: for CPU multiprocessing only
-    * OpenACC model :arrow_right: for GPU but it will fall back to CPU _(if GPU not found)_
+    * The OpenMP model is used for CPU multiprocessing only
+    * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_
 
 ## Installation
 1. Download and extract our [code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
