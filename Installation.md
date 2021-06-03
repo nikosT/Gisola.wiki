@@ -1,7 +1,7 @@
 
 ## Prerequisites
 
-1. Install `Anaconda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0
+1. Install `conda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0
 2. Install `gfortran` ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0
 3. _(optional)_ Install `nvfortran` from the `NVIDIA HPC SDK` ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
 
