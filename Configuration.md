@@ -29,7 +29,27 @@ Inventory:
     - [FDSNWS, http://www.orfeus-eu.org, null] # get meta from ODC
     - [StationXML, inventory.xml] # get meta from file
 
+  # The WhiteList parameters indicate the quality evaluation of the stations.
+  # 0 - Zero value indicate station blacklisting
+  # int - A higher integer value denotes a good quality station,
+  # while a lower value a bad quality station.
   WhiteList:
+    # Set filepath to station evaluation
+    # The file consists of lines with the format: NET STA QUALITY
+    # For example: HL ATH 5 denotes as station ATH of network HL to be 
+    # quality of 5. If more than one lines found for a certain station
+    # the first one will be used.
+    # You can use the * (asterisk) wildcard if you want to apply the 
+    # evaluation for the entire network. At the below example 
+    # all stations from NET2 are disabled from process, while 
+    # all stations, apart from STA -which is set to 5-, of network NET 
+    # are set to 1
+    # Example of ./stations file:
+    # NET STA 5
+    # NET2 * 0
+    # NET * 1
+    # You can set filepath to null not to take into account 
+    # the stations' evaluation
     Filepath: ./stations
     Priority: 2  # default 2
     Rules:
