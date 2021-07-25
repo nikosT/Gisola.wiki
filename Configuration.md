@@ -3,19 +3,33 @@ The most important part of Gisola is to set a representative configuration file.
 ```yaml
 Version: 1.0
 
-# Directory where the process is being performed
-WorkDir: results2/ppsd
+# Set the workspace where all MT calculations will perform 
+# (including the web suite outputs).
+WorkDir: results/realtime
 
-# The Inventory Service supports FDSNWS-station only and file in XML format (as mentioned in ObsPy documentation)
+# The Inventory refers to the stations' characteristics such
+# as the poloes-zeros, digitizer's gain etc.
 Inventory:
   # Reads inventory from the file. You are responsible to provide updated 
   # XML file for real-time processing (e.g. daily inventory update cron-job).
   # If set to null or file is not found, most updated inventory will be 
   # retrieved from the FDSNWS hosts. However, more time will be consumed 
   # for retrieval
+
+  # Supported types of retrieval services can be the FDSNWS-station
+  # and/or file in stationXML format. You can use as many services as
+  # you want and the stations' metadata will be merged by looking 
+  # in FIFO order. At the below example first, it will try to retrieve
+  # the metadata from the first entry, then it will merge the results
+  # from the second service etc.
+  # Types are:
+  # [FDSNWS, url, token] or [StationXML, file.xml] 
+  # When FDSNWS-station is used, you have to set null to the 3rd variable
+# since no token
   Service:
-   # - [StationXML, inventory.xml] # tokens are not used in inventory retrieval
     - [FDSNWS, http://eida.gein.noa.gr, null]
+    - [StationXML, inventory.xml] # tokens are not used in inventory retrieval
+
 
   WhiteList:
     Filepath: ./stations
