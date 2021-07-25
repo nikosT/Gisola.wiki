@@ -10,26 +10,24 @@ WorkDir: results/realtime
 # The Inventory refers to the stations' characteristics such
 # as the poloes-zeros, digitizer's gain etc.
 Inventory:
-  # Reads inventory from the file. You are responsible to provide updated 
-  # XML file for real-time processing (e.g. daily inventory update cron-job).
-  # If set to null or file is not found, most updated inventory will be 
-  # retrieved from the FDSNWS hosts. However, more time will be consumed 
-  # for retrieval
-
   # Supported types of retrieval services can be the FDSNWS-station
   # and/or file in stationXML format. You can use as many services as
   # you want and the stations' metadata will be merged by looking 
   # in FIFO order. At the below example first, it will try to retrieve
   # the metadata from the first entry, then it will merge the results
   # from the second service etc.
-  # Types are:
-  # [FDSNWS, url, token] or [StationXML, file.xml] 
+  # Format is: [FDSNWS, url, token] or [StationXML, file.xml] 
   # When FDSNWS-station is used, you have to set null to the 3rd variable
-# since no token
+  # since no restricted metadata exist and no token is needed. Also, the
+  # most updated inventory will be retrieved from the FDSNWS hosts, 
+  # relevant to the seismic events. The more services you provided, 
+  # the more time will be consumed for retrieval. If stationXML file is
+  # used, you are responsible to provide updated meta-data relevant to the
+  # seismic events or real-time scenario (e.g. daily inventory update cron-job).
   Service:
-    - [FDSNWS, http://eida.gein.noa.gr, null]
-    - [StationXML, inventory.xml] # tokens are not used in inventory retrieval
-
+    - [FDSNWS, http://eida.gein.noa.gr, null] # get meta from NOA
+    - [FDSNWS, http://www.orfeus-eu.org, null] # get meta from ODC
+    - [StationXML, inventory.xml] # get meta from file
 
   WhiteList:
     Filepath: ./stations
