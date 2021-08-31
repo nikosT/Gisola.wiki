@@ -163,3 +163,6 @@ optional arguments:
   -v, --version         show program's version number and exit
 
 ```
+## Comments
+* Most of the commands can be triggerred in long and in short mode (e.g. `-e` or `--event`).
+* Event commands (`--event`, `--event-xml`, `--event-file`, `--datetime-range`) can be combined together.
