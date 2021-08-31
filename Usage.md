@@ -1,6 +1,4 @@
 
-# Usage examples
-
 ## Quick setup in terminal
 ```bash
 # first you need to enter the source directory
@@ -17,8 +15,107 @@ python3 ./gisola.py
 ```
 ## Help Menu
 ```bash
-# view the Menu command options
+# view the command options
 ./gisola.py -h
 ```
+
+```bash
+# and retrieve the following output
+
+  ____ _           _       
+ / ___(_)___  ___ | | __ _ 
+| |  _| / __|/ _ \| |/ _` |
+| |_| | \__ \ (_) | | (_| |
+ \____|_|___/\___/|_|\__,_|
+                           
+R e a l – T i m e   M o m e n t   T e n s o r   C o m p u t a t i o n
+
+Version: 1.0
+License: GPLv3
+Author: Nikolaos Triantafyllis (triantafyl@noa.gr)
+Credits: Nikolaos Triantafyllis (triantafyl@noa.gr), Ioannis Venetis
+(venetis@unipi.gr), Ioannis Fountoulakis (ifountoul@noa.gr), Erion-
+Vasilis Pikoulis (pikoulis@ceid.upatras.gr), Efthimios Sokos
+(esokos@upatras.gr), Christos Evangelidis (cevan@noa.gr)
+🄯 2021, Institute of Geodynamics - National Observatory of Athens
+
+usage: Gisola [-h] [-c [FILEPATH]] [-e EVENT [EVENT ...]] [--event-file FILEPATH]
+              [--event-xml FILEPATH] [-d TIME TIME] [--real-time] [--home YEAR]
+              [-s STA[.NEZ] [STA[.NEZ] ...]] [--remove] [--disable-filters]
+              [-cru FILEPATH [FILEPATH ...]] [-dist STRING STRING STRING STRING]
+              [-tl FLOAT] [-ts INT INT INT] [-f FLOAT FLOAT FLOAT FLOAT] [-r]
+              [-l [FILEPATH]] [-v]
+
+Real-Time Moment Tensor Computation
+Find more info at: https://github.com/nikosT/Gisola
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c [FILEPATH], --config [FILEPATH]
+                        override default configuration file (./config.yaml)
+  -e EVENT [EVENT ...], --event EVENT [EVENT ...]
+                        EVENT can be in any of the following formats: (i) DATETIME
+                        MAGNITUDE TYPE LATITUDE LONGITUDE DEPTH e.g.:
+                        /home/gisola/gisola/src/./gisola.py -e
+                        2021-08-31T16:06:53.311700 3.0 ML 37.24 20.49 4.1 (ii) DATETIME
+                        e.g.: /home/gisola/gisola/src/./gisola.py -e
+                        2021-08-31T16:06:53.311708 (iii) EVENTID (event identifiers are
+                        data center specific) e.g.: /home/gisola/gisola/src/./gisola.py
+                        -e noa2020owyrp In cases (ii) and (iii) the rest of the
+                        information is retrieved by the FDSNWS-event In more than one
+                        results, only the first event is returned Passing milliseconds
+                        is optional Passing more events is also posible using -e or
+                        --event prefix for each event
+  --event-file FILEPATH
+                        parse and run a file with EVENT lines
+  --event-xml FILEPATH  parse and run a file in QuakeML
+  -d TIME TIME, --datetime-range TIME TIME
+                        invoke MT computation for all events found in specific datetime
+                        range (FDSN bounded)
+  --real-time           invoke --datetime-range for real-time use (FDSN bounded)
+  --home YEAR           Render Home page for particular year (based on config.yaml
+                        results dir)
+  -s STA[.NEZ] [STA[.NEZ] ...], --station STA[.NEZ] [STA[.NEZ] ...]
+                        override default stations selection. Optionally, components
+                        could be also specified. It can be combined with --remove for
+                        the reverse result
+  --remove              it can only be used with --station. Invokes reverse result
+  --disable-filters     disable all filter checks in process
+  -cru FILEPATH [FILEPATH ...], --crustal FILEPATH [FILEPATH ...]
+                        override default crustal models
+  -dist STRING STRING STRING STRING, --distance STRING STRING STRING STRING
+                        override default distance rule
+  -tl FLOAT, --time-window FLOAT
+                        override default inversion time-window
+  -ts INT INT INT, --time-shift INT INT INT
+                        override default time search grid
+  -f FLOAT FLOAT FLOAT FLOAT, --frequency FLOAT FLOAT FLOAT FLOAT
+                        override default inversion frequency band
+  -r, --revise          Trigger revised MT procedure. Computation assumes all available
+                        input exists (e.g. Greens' Functions) and runs only the
+                        inversion and plot procedures. Only --frequency, --time-shift,
+                        --station (--remove), --config
+  -l [FILEPATH], --log [FILEPATH]
+                        override default main log file (./log)
+  -v, --version         show program's version number and exit
+
+```
+
+## Usage Examples
+First and the most important task is to calibrate and set the configuration file. Follow example .
+
+# calculate MT for two particular events (rest info retrieved from FDSNWS-event)
+# use specific configuration file according to needs
+python3 ./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml
+# calculate MTs for all events found in datetime range (rest info retrieved from FDSNWS-event)
+python3 ./gisola.py --datetime-range 2020-01-01T00:00:00 2021-01-01T00:00:00
+# calculate MT for particular event (without FDSNWS-event)
+# use default configuration file (./config.yaml)
+python3 ./gisola.py --event 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
+# calculate MT for particular event (rest info retrieved from FDSNWS-event)
+# use specific configuration file according to needs
+# override station selection and use the respective stations,
+# from last station given, ignore the Z component
+python3 ./gisola.py --event noa2020diego --event-c config_dense.yaml --station ATH KLV APE LIA..NE
 
 
