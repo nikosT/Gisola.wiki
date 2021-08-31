@@ -101,21 +101,28 @@ optional arguments:
 
 ```
 
-## Usage Examples
-First and the most important task is to calibrate and set the configuration file. Follow example .
+# Usage Examples
+Before running any command you need to set/calibrate the configuration file. Follow instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
 
-# calculate MT for two particular events (rest info retrieved from FDSNWS-event)
-# use specific configuration file according to needs
-python3 ./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml
+## Executing new MT computations
+```bash
+# calculate MT solution for two particular events (rest info retrieved from FDSNWS-event service set in configuration file)
+# bypass the default configuration file path (./config.yaml) and use another one
+./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml
+
 # calculate MTs for all events found in datetime range (rest info retrieved from FDSNWS-event)
-python3 ./gisola.py --datetime-range 2020-01-01T00:00:00 2021-01-01T00:00:00
+# restrictions such as magnitude threshold, regions and more are set in the default configuration file (./config.yaml)
+./gisola.py --datetime-range 2020-01-01T00:00:00 2021-01-01T00:00:00
+
 # calculate MT for particular event (without FDSNWS-event)
 # use default configuration file (./config.yaml)
-python3 ./gisola.py --event 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
+# hypocenter: datetime, magnitude, magnitude type, latitude, longitude, depth
+./gisola.py --event 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
+
 # calculate MT for particular event (rest info retrieved from FDSNWS-event)
-# use specific configuration file according to needs
+# bypass the default configuration file path (./config.yaml) and use another one
 # override station selection and use the respective stations,
 # from last station given, ignore the Z component
-python3 ./gisola.py --event noa2020diego --event-c config_dense.yaml --station ATH KLV APE LIA..NE
+./gisola.py --event noa2020diego -c config_dense.yaml --station ATH KLV APE LIA..NE
 
 
