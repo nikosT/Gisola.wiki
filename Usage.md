@@ -16,7 +16,7 @@ python3 ./gisola.py
 
 # Usage Examples
 Before running any command you need to set/calibrate the configuration file. 
-Follow instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
+Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
 
 ## Executing new MT computations
 ```bash
@@ -59,16 +59,16 @@ Follow instructions and example [here](https://github.com/nikosT/Gisola/wiki/Con
 # Example of ./catalog file (> symbol highlights lines of file -do not add it file-):
 # > noa2021diego
 # > 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
-# > nothing to run it's a comment
+# > # comment line
 # > noa2021asfg
 ./gisola.py --event-file ./catalog
 ```
 
 ## Executing quick revision of already calculated MTs
 ```bash
-# quick revision of an already calculated MT for particular event (rest info retrieved from
+# quick revision of an already calculated MT for a particular event (rest info retrieved from
 FDSNWS-event)
-# runs only inversions and results distributions (all previous step such as data corrections, Greens Functions computation and more are ignored)
+# runs only inversions and results distributions (all previous steps such as data corrections, Greens Functions computation and more are ignored)
 # use specific configuration file according to needs
 # remove respective stations and components from procedure,
 # from last station given, remove only the Z component
@@ -166,3 +166,4 @@ optional arguments:
 ## Comments
 * Most of the commands can be triggerred in long and in short mode (e.g. `-e` or `--event`).
 * Event commands (`--event`, `--event-xml`, `--event-file`, `--datetime-range`) can be combined together.
+* The Station command `--station` can used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
