@@ -18,14 +18,15 @@ python3 ./gisola.py
 Before running any command you need to set/calibrate the configuration file. 
 Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
 
-## Executing new MT computations
+## Executing new MT computation
 ```bash
 # Running Event-driven commands
 
 # 1. calculate MT solution for two particular events (rest info retrieved from FDSNWS-event)
 # use the event_id as the key to trigger a cerntain event
 # bypass the default configuration file path (./config.yaml) and use another one
-./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml
+# bypass the default log file path (./log) and use another one
+./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml -l log_events
 
 # 2. calculate MTs for all events found in datetime range (rest info retrieved from FDSNWS-event)
 # restrictions such as magnitude threshold, regions and more are set in the default 
@@ -66,17 +67,44 @@ Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki
 ./gisola.py --event-file ./catalog
 ```
 
-## Executing quick revision of already calculated MTs
+## Executing quick MT Revision
 ```bash
+# Running Event-driven commands
+
 # quick revision of an already calculated MT for a particular event (rest info retrieved from
 FDSNWS-event)
-# runs only inversions and results distributions (all previous steps such as data corrections, Greens Functions computation and more are ignored)
-# use specific configuration file according to needs
+# runs only inversions and results distributions (all previous steps such as data corrections, 
+# Greens Functions computation and more are ignored)
+# bypass the default configuration file path (./config.yaml) and use another one
 # remove respective stations and components from procedure,
 # from last station given, remove only the Z component
 # compute inversions on specific frequencies range
-python3 ./gisola.py --event noa2020diego -c config_realtime.yaml --station KLV ATH..Z --remove
+./gisola.py --event noa2020diego -c config_realtime.yaml --station KLV ATH..Z --remove
 --frequency 0.04 0.05 0.08 0.09 --revise
+```
+
+## Monitoring for upcoming events
+The below command needs to be combined with the [cron](https://en.wikipedia.org/wiki/Cron) utility to matters.
+```bash
+# listens to an FDSNWS-event for new incoming events 
+# (with the restrictions provided in the ./config.yaml)
+./gisola.py --real-time
+```
+
+## Cron Job Examples
+
+```bash
+# 1. every minute listen to an FDSNWS-event for new incoming events
+# (with the restrictions provided in the ./config.yaml)
+# add in crontab:
+SHELL=/bin/bash
+* * * * * source /home/gisola/.bash_profile; cd /home/gisola/gisola/src; python3 ./gisola.py --real-time;
+
+# 2. every 15 sec listen to an FDSNWS-event for new incoming events
+# (with the restrictions provided in the ./config.yaml)
+# add in crontab:
+SHELL=/bin/bash
+* * * * * source /home/gisola/.bash_profile; cd /home/gisola/gisola/src; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; 
 
 ## Help Menu
 ```bash
@@ -129,7 +157,7 @@ optional arguments:
                         -e noa2020owyrp In cases (ii) and (iii) the rest of the
                         information is retrieved by the FDSNWS-event In more than one
                         results, only the first event is returned Passing milliseconds
-                        is optional Passing more events is also posible using -e or
+                        is optional Passing more events is also possible using -e or
                         --event prefix for each event
   --event-file FILEPATH
                         parse and run a file with EVENT lines
@@ -138,14 +166,14 @@ optional arguments:
                         invoke MT computation for all events found in specific datetime
                         range (FDSN bounded)
   --real-time           invoke --datetime-range for real-time use (FDSN bounded)
-  --home YEAR           Render Home page for particular year (based on config.yaml
+  --home YEAR           Render Home page for a particular year (based on config.yaml
                         results dir)
   -s STA[.NEZ] [STA[.NEZ] ...], --station STA[.NEZ] [STA[.NEZ] ...]
                         override default stations selection. Optionally, components
                         could be also specified. It can be combined with --remove for
                         the reverse result
   --remove              it can only be used with --station. Invokes reverse result
-  --disable-filters     disable all filter checks in process
+  --disable-filters     disable all filter checks in the process
   -cru FILEPATH [FILEPATH ...], --crustal FILEPATH [FILEPATH ...]
                         override default crustal models
   -dist STRING STRING STRING STRING, --distance STRING STRING STRING STRING
@@ -166,6 +194,7 @@ optional arguments:
 
 ```
 ## Comments
-* Most of the commands can be triggerred in long and in short mode (e.g. `-e` or `--event`).
+* Most of the commands can be triggered in long and in short mode (e.g. `-e` or `--event`).
 * Event commands (`--event`, `--event-xml`, `--event-file`, `--datetime-range`) can be combined together.
-* The Station command `--station` can used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
+* The Station command `--station` can be used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
+* You can use multiple simultaneous cron-jobs in order to run different configuration files. This could be useful if you want to run different setups based on (i) regions, (ii) quality (sparse/dense 4D MT grid search), (iii) event catalog (FDSNWS-event service)
