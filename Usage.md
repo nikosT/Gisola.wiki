@@ -18,7 +18,7 @@ python3 ./gisola.py
 Before running any command you need to set/calibrate the configuration file. 
 Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
 
-## Executing new MT computation
+## Execute new MT computations
 ```bash
 # Running Event-driven commands
 
@@ -67,7 +67,7 @@ Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki
 ./gisola.py --event-file ./catalog
 ```
 
-## Executing quick MT Revision
+## Execute quick MT Revisions
 ```bash
 # Running Event-driven commands
 
