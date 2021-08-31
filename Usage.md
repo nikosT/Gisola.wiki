@@ -15,30 +15,66 @@ python3 ./gisola.py
 ```
 
 # Usage Examples
-Before running any command you need to set/calibrate the configuration file. Follow instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
+Before running any command you need to set/calibrate the configuration file. 
+Follow instructions and example [here](https://github.com/nikosT/Gisola/wiki/Configuration).
 
 ## Executing new MT computations
 ```bash
-# calculate MT solution for two particular events (rest info retrieved from FDSNWS-event service set in configuration file)
+# 1. calculate MT solution for two particular events (rest info retrieved from FDSNWS-event)
+# use the event_id as the key to trigger a cerntain event
 # bypass the default configuration file path (./config.yaml) and use another one
 ./gisola.py --event noa2020diego --event noa2021asfg -c config_realtime.yaml
 
-# calculate MTs for all events found in datetime range (rest info retrieved from FDSNWS-event)
-# restrictions such as magnitude threshold, regions and more are set in the default configuration file (./config.yaml)
+# 2. calculate MTs for all events found in datetime range (rest info retrieved from FDSNWS-event)
+# restrictions such as magnitude threshold, regions and more are set in the default 
+# configuration file (./config.yaml)
 ./gisola.py --datetime-range 2020-01-01T00:00:00 2021-01-01T00:00:00
 
-# calculate MT for particular event (without FDSNWS-event)
+# 3. calculate MT for particular event (without FDSNWS-event)
 # use default configuration file (./config.yaml)
 # hypocenter: datetime, magnitude, magnitude type, latitude, longitude, depth
 ./gisola.py --event 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
 
-# calculate MT for particular event (rest info retrieved from FDSNWS-event)
+# 4. calculate MT for particular event (rest info retrieved from FDSNWS-event)
 # bypass the default configuration file path (./config.yaml) and use another one
 # override station selection and use the respective stations,
 # from last station given, ignore the Z component
 ./gisola.py --event noa2020diego -c config_dense.yaml --station ATH KLV APE LIA..NE
 
+# 5. calculate MT for a particular event (rest info retrieved from FDSNWS-event)
+# bypass the default configuration file path (./config.yaml) and use another one
+# remove respective stations and components from procedure,
+# from last station given,remove only the Z component
+# override crustal model and apply user-given
+# override inversion frequencies
+./gisola.py --event noa2020diego -c config_realtime.yaml --station KLV ATH..Z --remove
+--crustal novotny.vz --frequency 0.04 0.05 0.08 0.09
+
+# 6. calculate MT solutions for a seismic catalog described in QuakeML 
+# (https://docs.obspy.org/packages/obspy.io.quakeml.html) format given in file
+./gisola.py --event-xml ./catalog.xml
+
+# 7. calculate MT solution for a seismic catalog in plain text. Each line
+# of the file can have an event_id or the description as in example 3.
+# Example of ./catalog file (> symbol highlights lines of file -do not add it file-):
+# > noa2021diego
+# > 2021-04-25T15:13:39 3.0 ML 37.24 20.49 4.1
+# > nothing to run it's a comment
+# > noa2021asfg
+./gisola.py --event-file ./catalog
 ```
+
+## Executing quick revision of already calculated MTs
+```bash
+# quick revision of an already calculated MT for particular event (rest info retrieved from
+FDSNWS-event)
+# runs only inversions and results distributions (all previous step such as data corrections, Greens Functions computation and more are ignored)
+# use specific configuration file according to needs
+# remove respective stations and components from procedure,
+# from last station given, remove only the Z component
+# compute inversions on specific frequencies range
+python3 ./gisola.py --event noa2020diego -c config_realtime.yaml --station KLV ATH..Z --remove
+--frequency 0.04 0.05 0.08 0.09 --revise
 
 ## Help Menu
 ```bash
