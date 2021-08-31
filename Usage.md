@@ -7,10 +7,10 @@ cd src
 # you can enable the execution flag to gisola.py (only needed once)
 chmod +x gisola.py
 
-# then you can run the software
+# then you can run the program
 ./gisola.py
 
-# otherwise you can execute it (without the execution flag enabled)
+# otherwise you can run it (without the execution flag enabled)
 python3 ./gisola.py
 ```
 
