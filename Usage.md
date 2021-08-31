@@ -105,6 +105,7 @@ SHELL=/bin/bash
 # add in crontab:
 SHELL=/bin/bash
 * * * * * source /home/gisola/.bash_profile; cd /home/gisola/gisola/src; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; 
+```
 
 ## Help Menu
 ```bash
