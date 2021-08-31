@@ -84,7 +84,7 @@ FDSNWS-event)
 ```
 
 ## Monitoring for upcoming events
-The below command needs to be combined with the [cron](https://en.wikipedia.org/wiki/Cron) utility to matters.
+The below command needs to be combined with a tool such as the [cron](https://en.wikipedia.org/wiki/Cron) utility to matters.
 ```bash
 # listens to an FDSNWS-event for new incoming events 
 # (with the restrictions provided in the ./config.yaml)
