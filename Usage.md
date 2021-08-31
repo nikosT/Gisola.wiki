@@ -83,7 +83,7 @@ FDSNWS-event)
 --frequency 0.04 0.05 0.08 0.09 --revise
 ```
 
-## Monitoring for upcoming events
+## Listen for upcoming events
 The below command needs to be combined with a tool such as the [cron](https://en.wikipedia.org/wiki/Cron) utility to matters.
 ```bash
 # listens to an FDSNWS-event for new incoming events 
