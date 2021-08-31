@@ -1,19 +1,24 @@
 
 # Usage examples
+
+## Quick setup in terminal
 ```bash
 # first you need to enter the source directory
 cd src
 
-# only for one time you can enable the execution flag to gisola.py by running
+# you can enable the execution flag to gisola.py (only needed once)
 chmod +x gisola.py
 
-# then you can run the software by typing
+# then you can run the software
 ./gisola.py
 
-# otherwise you can execute it by typing
+# otherwise you can execute it (without the execution flag enabled)
 python3 ./gisola.py
 ```
-# you can trigger the Gisola software by running
-python3 gisola.py
-# you can also enable the execution flag to gisola.py by running only for once
+## Help Menu
+```bash
+# view the Menu command options
+./gisola.py -h
+```
+
 
