@@ -20,6 +20,8 @@ Follow the instructions and example [here](https://github.com/nikosT/Gisola/wiki
 
 ## Executing new MT computations
 ```bash
+# Running Event-driven commands
+
 # 1. calculate MT solution for two particular events (rest info retrieved from FDSNWS-event)
 # use the event_id as the key to trigger a cerntain event
 # bypass the default configuration file path (./config.yaml) and use another one
