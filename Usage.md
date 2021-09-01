@@ -107,6 +107,19 @@ SHELL=/bin/bash
 * * * * * source /home/gisola/.bash_profile; cd /home/gisola/gisola/src; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; sleep 15; python3 ./gisola.py --real-time; 
 ```
 
+## Web Suite
+The web suite is re-generated to append a new/modified MT solution automatically when computation is finished. However, the user operator might consider for instance to delete an event. To do this, he has to delete the event folder (e.g. noa2020diego) and then re-generate the web suite pages manually. Then in the terminal, he has to run:
+```bash
+# use the year of the event
+# bypass the default configuration file path (./config.yaml) and use another one
+./gisola.py --home 2020 -c config_realtime.yaml
+```
+A case also where this command is needed is when the operator wants to generate a web page with the MT computations of all the years together. This command does not run automatically when a MT computation is finished because it is an expensive task. However, the operator can add it in a cron-jon to run e.g. daily or after the MT computation is finished by adding it in the user-defined script (see [here](https://github.com/nikosT/Gisola/wiki/Configuration)).
+# generate all years
+# takes a significant amount of time
+./gisola.py --home all
+```
+
 ## Help Menu
 ```bash
 # view the command options
