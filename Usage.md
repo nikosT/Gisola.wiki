@@ -5,7 +5,7 @@
 cd src
 
 # you can enable the execution flag to gisola.py (only needed once)
-chmod +x gisola.py
+chmod +x ./gisola.py
 
 # then you can run the program
 ./gisola.py
