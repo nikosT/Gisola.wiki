@@ -16,11 +16,13 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
     | ISOLA - OpenMP  | OK      |   OK |
     | ISOLA - OpenACC  | -      |   OK * |
 
-    **WARNING**: Works on v. 20.9. It is not working properly on v. 21.3
+    **WARNING**: It works on v. 20.9. It is not working properly on v. 21.3
 
 * Comments:
     * The OpenMP model is used for CPU multiprocessing only
     * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_
+    * In the inversion procedure, we observed much faster (11x faster) execution time when using the OpenACC standard which is linked to NVFORTRAN, comparing to the OpenMP standard which is linked to GFORTRAN.
+    * You can modify the [core/green/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/green/Makefile) and [core/inversion/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/inversion/Makefile) to serve your needs.
 
 ## Installation
 1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
