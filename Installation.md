@@ -49,7 +49,7 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
 * Comments
     * Before running any of the compilations be sure that the paths to gfortran and/or nvfortran are correct inside the `core/green/Makefile` and the `core/inversion/Makefile`. Default values are set up.
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
-    * If you experience a segmentation fault, you should run in terminal: `ulimit -s unlimited`, each time you run a terminal session. For this reason you could add this command permanently in the `~/.bashrc` or `~/.bash_profile` file.
+    * If you experience a segmentation fault (when using the `gfortran`), you should run in terminal: `ulimit -s unlimited`, each time you run a terminal session. For this reason you could add this command permanently in the `~/.bashrc` or `~/.bash_profile` file.
 
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
 1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2.
