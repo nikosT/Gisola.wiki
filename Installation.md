@@ -5,9 +5,9 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
 
 ## Prerequisites
 
-1. Install `conda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0
-2. Install `gfortran` ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0
-3. _(optional)_ Install `nvfortran` from the `NVIDIA HPC SDK` ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9
+1. Install `conda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0.
+2. Install `gfortran` ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0.
+3. _(optional)_ Install `nvfortran` from the `NVIDIA HPC SDK` ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9.
 
 * Compatibility:
     | APPLICATION        | GFORTRAN           | NVFORTRAN |
@@ -16,33 +16,33 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
     | ISOLA - OpenMP  | OK      |   OK |
     | ISOLA - OpenACC  | -      |   OK * |
 
-    **WARNING**: It works on v. 20.9. It is not working properly on v. 21.3
+    **WARNING**: It works on v. 20.9. It is not working properly on v. 21.3.
 
 * Comments:
-    * The OpenMP model is used for CPU multiprocessing only
-    * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_
+    * The OpenMP model is used for CPU multiprocessing only.
+    * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_.
     * In the inversion procedure, we observed much faster (11x faster) execution time when using the OpenACC standard which is linked to NVFORTRAN, comparing to the OpenMP standard which is linked to GFORTRAN.
     * You can modify the [core/green/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/green/Makefile) and [core/inversion/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/inversion/Makefile) to serve your needs.
 
 ## Installation
-1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
-2. Setup Python3 and the associated packages on a conda environment. From the terminal run:
+1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip).
+2. Setup Python3 and the associated packages on a conda environment. You will need to source the [environment.yml](https://github.com/nikosT/Gisola/blob/main/environment.yml) inside your conda workspace. From the terminal run:
     ```bash
-    cd main;
+    cd Gisola-main;
     conda env create -f environment.yml
     ```
-3. Compile our (modified) Axitra program using the `gfortran` compiler:
+3. Compile our (modified) Axitra program using the `gfortran` compiler (recommended):
     ```bash
-    cd core/green;
+    cd Gisola-main/core/green;
     make
     ```
-    You should see now the `gr_xyz` executable
+    You should see now the `gr_xyz` executable.
 
 4. Compile the enhanced version of ISOLA. Choose one MODEL option according to your preferences:
     ```bash
-    cd core/inversion;
+    cd Gisola-main/core/inversion;
+    make MODEL=openacc # uses nvfortran - GPU with CPU fallback (recommended)
     make MODEL=openmp # uses gfortran - CPU only
-    make MODEL=openacc # uses nvfortran - GPU with CPU fallback
     ```
     You should see now the `isola` executable
 
@@ -54,7 +54,5 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
 1. Install `docker` ([here](https://docs.docker.com/engine/install](https://docs.docker.com/engine/install)). Tested on v. 20.10.2
 2. Install `docker-compose` ([here](https://docs.docker.com/compose/install](https://docs.docker.com/compose/install)). Tested on v. 1.25.5
 
-
-
-## Test
+## Test Functionality
 Evaluate setup by running the benchmark.
