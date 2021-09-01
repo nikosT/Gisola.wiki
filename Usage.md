@@ -115,6 +115,7 @@ The web suite is re-generated to append a new/modified MT solution automatically
 ./gisola.py --home 2020 -c config_realtime.yaml
 ```
 A case also where this command is needed is when the operator wants to generate a web page with the MT computations of all the years together. This command does not run automatically when a MT computation is finished because it is an expensive task. However, the operator can add it in a cron-jon to run e.g. daily or after the MT computation is finished by adding it in the user-defined script (see [here](https://github.com/nikosT/Gisola/wiki/Configuration)).
+```bash
 # generate all years
 # takes a significant amount of time
 ./gisola.py --home all
