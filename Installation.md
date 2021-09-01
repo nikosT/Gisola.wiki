@@ -1,5 +1,8 @@
 The source code of Gisola consists of Python (mostly), gfortran (for Green's Functions and Inversion procedure), and Web languages (HTML5, Javascript, etc.) for the web suite. Currently, the Gisola-tools use the `docker` containers technology. The Python implementation has been developed inside a `conda` environment.
 
+## Hardware Requirements
+The software is being developed in a manner to be able to be deployed from PC/Laptop to High-Performance Servers with or without a GPU device. Currently, it supports only Linux OS.
+
 ## Prerequisites
 
 1. Install `conda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0
