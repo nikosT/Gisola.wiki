@@ -51,8 +51,8 @@ The software is developed in a manner to be able to be deployed from PC/Laptop t
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
 
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
-1. Install `docker` ([here](https://docs.docker.com/engine/install](https://docs.docker.com/engine/install)). Tested on v. 20.10.2
-2. Install `docker-compose` ([here](https://docs.docker.com/compose/install](https://docs.docker.com/compose/install)). Tested on v. 1.25.5
+1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2
+2. Install `docker-compose` ([here](https://docs.docker.com/compose/install)). Tested on v. 1.25.5
 
 ## Test Functionality
 Evaluate setup by running the benchmark.
