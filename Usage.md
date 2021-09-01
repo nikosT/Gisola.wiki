@@ -195,6 +195,8 @@ optional arguments:
 
 ```
 ## Comments
+* Each `WorkDir` in configuration defines the working space where results and web suite will be delivered.
+* If new MT computation is re-run in the same working space, the latest computation will be considered.
 * Most of the commands can be triggered in long and in short mode (e.g. `-e` or `--event`).
 * Event commands (`--event`, `--event-xml`, `--event-file`, `--datetime-range`) can be combined together.
 * The Station command `--station` can be used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
