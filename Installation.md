@@ -19,7 +19,7 @@
     * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_
 
 ## Installation
-1. Download and extract our [code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
+1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip)
 2. Setup Python3 and the associated packages on a conda environment. From the terminal run:
     ```bash
     cd main;
