@@ -4,6 +4,8 @@ You can use Gisola to:
 * Manually trigger automatic MT computations
 * Monitor one or more FDSNWS-event sources for new events and automatically trigger automatic MT computations
 
+### Funding
+This project is implemented under the Research Program: "Supporting Researchers with Emphasis on Young Researchers - Round B", Operational Program "Human Resource Development, Education and Lifelong Learning", National Strategic Reference Framework [NSRF] 2014-2020 (Implementation Period: 2020-2021), Greece.
 
 ## [Material](https://github.com/nikosT/Gisola/wiki/Material)
 
