@@ -121,8 +121,9 @@ Inventory:
   # passed traces (NEZ), iv) lowest distance from the epicenter 
   # and retrieve only those that reach the limit. In our case,
   # a minimum of 3*2=6 stations will be necessary, in order to continue 
-  # with the MT procedure. This must also comply with the parameters 
-  # defined in the parameters.f90 file within the inversion code.
+  # with the MT procedure. While the maximum could be 8*2=16 stations.
+  # This must also comply with the parameters defined in the 
+  # parameters.f90 file within the inversion code.
   Azimuth: [3,2] # sectors, stations per sector
 
 # The Stream refers to the seismic waveforms
@@ -227,6 +228,18 @@ Green:
       Depth:
         - [0,31,2]
 
+  # The crustal models used for the production of GFs are defined here.
+  # For the Filepath is better to use a relative path. See crustal models 
+  # defined crustals folders, in order to figure out the format that is 
+  # needed (e.g. the first 2 lines are comments, etc.).
+  # The Geobox is Polygon that defines the region where which crustal model
+  # is going to be used if the initial hypocenter's location is within in.
+  # Multiple crustal models can be defined simultaneously, thus multiple GFs 
+  # will be generated. The best-correlated solution will be chosen, however, 
+  # more time will be needed for finalizing the MT computation. 
+  # If Geobox is set to null, then this crustal model will be triggered if 
+  # no other model found (used as default crustal model). 
+  # Only one crustal model with null Geobox can be defined.
   Crustal:
     - Filepath: crustals/drakatos.vz
       Geobox: (22.6163,37.6465), (23.3432,36.8208), (24.6418,36.6669), (25.6634,37.5202), (24.9950,38.6259), (23.6373,39.4235), (22.3654,39.2644), (21.8251,39.1394), (22.6163,37.6465)
@@ -241,13 +254,24 @@ Green:
       Geobox: (23.0601,34.3852), (23.6039,34.0317), (26.8522,33.6953), (29.1178,34.7188), (29.9628,36.1148), (27.4820,37.5490), (26.4968,37.6732), (21.4060,37.0584), (23.0601,34.3852)
       
     - Filepath: crustals/novotny.vz
-      Geobox: null # null indicates default: if none of the above crustal models match use this
+      Geobox: null # null indicates default: if none of the above crustal models match, use this
 
+  # Path to GFs generation executable. Unless you know what 
+  # you are doing, you won't need to change it.
   ExePath: core/green/gr_xyz
 
-  MaxStations: 30 # must be the same with the one in parameters.f90
+  # Maximum number of stations that can be used in computations
+  # It must comply with the parameters defined in the inversion code
+  # in parameters.f90. Based on azimuthal restriction, no more than 
+  # 24 stations will be chosen. The less number it is used, the 
+  # fastest the inversion code will be (when you re-compile it).
+  MaxStations: 24 # must be the same with the one in parameters.f90
+  # If there are many grid points that could led to memory issue
+  # if the program tries to calculate them all at once, the software 
+  # can break computations internally in chunks. For CPU, you can 
+  # leave it as it is. For GPU, you should probably increase for 
+  # better performance.
   MaxSources: 100 # must be the same with the one in parameters.f90
-
 
 Inversion:
 
