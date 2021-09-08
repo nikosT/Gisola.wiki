@@ -1,10 +1,10 @@
-The most important part of Gisola is to set a representative configuration file.
+The most important part of Gisola is to set a representative configuration file. Gisola will try to reach the default pathname for the configuration file (./config.yaml). The operator can override the default path by appending the command with the `-c` flag and the new pathname. Gisola commands can be triggered with various configuration files. In that way, it is provided a quite adjustable software. For example the user can define various configurations for sub-regions or having different workspaces where the MT solutions are archived, etc.
 
 ```yaml
 Version: 1.0
 
-# Set the workspace where all MT calculations will perform 
-# (including the web suite outputs).
+# Set the workspace where all MT calculations will be performed and archived.
+# The directory includes the web suite's pages.
 WorkDir: results/realtime
 
 # The Inventory refers to the stations' characteristics such
@@ -25,18 +25,18 @@ Inventory:
   # used, you are responsible to provide updated meta-data relevant to the
   # seismic events or real-time scenario (e.g. daily inventory update cron-job).
   Service:
-    - [FDSNWS, http://eida.gein.noa.gr, null] # get meta from NOA
-    - [FDSNWS, http://www.orfeus-eu.org, null] # get meta from ODC
-    - [StationXML, inventory.xml] # get meta from file
+    - [FDSNWS, http://eida.gein.noa.gr, null] # get metadata from NOA
+    - [FDSNWS, http://www.orfeus-eu.org, null] # get metadata from ODC
+    - [StationXML, inventory.xml] # get metadata from file
 
   # The WhiteList parameters indicate the quality evaluation of the stations.
   # 0 - Zero value indicate station blacklisting
   # int - A higher integer value denotes a good quality station,
   # while a lower value a bad quality station.
   WhiteList:
-    # Set filepath to station evaluation
+    # Set path to station evaluation file
     # The file consists of lines with the format: NET STA QUALITY
-    # For example: HL ATH 5 denotes as station ATH of network HL to be 
+    # For example: HL ATH 5 denotes, station ATH of network HL to be 
     # quality of 5. If more than one lines found for a certain station
     # the first one will be used.
     # You can use the * (asterisk) wildcard if you want to apply the 
@@ -50,10 +50,10 @@ Inventory:
     # NET * 1
     # You can set filepath to null not to take into account 
     # the stations' evaluation
+    # If
     Filepath: ./stations
     Priority: 2  # default 2
     Rules:
-      #- [3.5, 4.0, 2] # 0 value indicates blacklisted station in ./stations file
       - [4.0, 4.5, 3]
       - [4.6, 5.0, 3]
       - [5.1, 5.8, 4]
