@@ -265,26 +265,54 @@ Green:
   # in parameters.f90. Based on azimuthal restriction, no more than 
   # 24 stations will be chosen. The less number it is used, the 
   # fastest the inversion code will be (when you re-compile it).
-  MaxStations: 24 # must be the same with the one in parameters.f90
-  # If there are many grid points that could led to memory issue
+  MaxStations: 24 # must be the same as the one in parameters.f90
+  # If there are many grid points that could lead to a memory issue,
   # if the program tries to calculate them all at once, the software 
   # can break computations internally in chunks. For CPU, you can 
   # leave it as it is. For GPU, you should probably increase for 
-  # better performance.
-  MaxSources: 100 # must be the same with the one in parameters.f90
+  # better performance. 
+  # It must comply with the parameters defined in the inversion code
+  # in parameters.f90.
+  MaxSources: 100 # must be the same as the one in parameters.f90
 
+# Parameters for the inversion procedure
 Inversion:
-
-  TimeShift:
-    - [4.0, 4.5, [-67, 10, 167]] # must be the same with the one in parameters.f90
-    - [4.6, 5.5, [-51, 10, 161]]
-    - [5.6, 9.0, [-81, 15, 341]]
-
+  # Here is defined the time window where the inversion is going
+  # to be performed. Multiple rules can be defined simultaneously. 
+  # The best-correlated solution will be chosen, however, 
+  # more time will be needed for finalizing the MT computation. 
+  # For example, if 4.0<= Mag <=4.5, Gisola will use 245.76 sec as
+  # inversion time window. Values, that can be used must be able
+  # to be divided with 8192 and lead to not repeating decimals.
   Window:
     - [4.0, 4.5, 245.76]
     - [4.6, 5.5, 327.68]
     - [5.6, 9.0, 409.6]
 
+  # Here is defined the time search dimension in the MT search grid.
+  # Multiple rules can be defined simultaneously. The best-correlated 
+  # solution will be chosen, however, more time will be needed for 
+  # finalizing the MT computation. It must comply with the parameters 
+  # defined in the inversion code in parameters.f90.
+  # The values here are chucks in time kvantum and in form
+  # minValue, stepValue, maxValue (min/max limits consider the values also), 
+  # relative to initial origin's time. 
+  # To determine the exact time in sec you have to associate it with the 
+  # corresponding values from Window parameter. For example, 
+  # if 4.0<= Mag <=4.5, Gisola will use 245.76 sec as inversion time window, 
+  # leading to a time kvantum of 246.76/8192=0.03 sec. Thus, -67*0.03=-2.01 sec
+  # to 5.01 sec with a step of 0.3 sec. A total of 24 time points for each 3D grid point.
+  # In our case would lead to 24*1271 grid points= 30504 MT inversions.
+  TimeShift:
+    - [4.0, 4.5, [-67, 10, 167]] # must be the same as the one in parameters.f90
+    - [4.6, 5.5, [-51, 10, 161]]
+    - [5.6, 9.0, [-81, 15, 341]]
+
+  # Here is defined the frequency band that will be used for the inversion.
+  # In form of F1 F2 F3 F4, where F1-F2 and F3-F4 are tapered.
+  # Multiple rules can be defined simultaneously. The best-correlated 
+  # solution will be chosen, however, more time will be needed for 
+  # finalizing the MT computation.
   Frequency:
     - [4.0, 5.5, [0.04, 0.05, 0.08, 0.09]]
     - [5.6, 5.9, [0.02, 0.03, 0.06, 0.07]]
@@ -292,12 +320,22 @@ Inversion:
     - [6.0, 7.0, [0.007, 0.008, 0.02, 0.03]]
     - [7.1, 9.0, [0.007, 0.008, 0.02, 0.03]]
 
+  # Path to inversion executable. Unless you know what 
+  # you are doing, you won't need to change it.
   ExePath: core/inversion/isola
 
-# This service provides gisola with event info
+# This service is used to provide Gisola with a catalog of 
+# seismic events, either for real-time or past-time operation.  
+# FDSNWS-event service can only be used here.
 Event:
   Host: http://eida.gein.noa.gr
 
+# Gisola can notify recipients when MT computations are finished, 
+# with respective link to solution and to map home page (of Gisola web suite)
+# Currently it only supports the usage of SMTP service. Set Smtp to null
+# if you want to bypass this feature.
+# If you want to expose your result folder in the internet
+# then the WorkDir path should be set at the end of the hostname
 Notification:
   Email:
     Smtp: null # use null if not in use
@@ -305,12 +343,21 @@ Notification:
     Pass: pass
     Sender: sender
     Recipients: null
-    HostSite: http://orfeus.gein.noa.gr/gisola2/ppsd
+    HostSite: https://orfeus.gein.noa.gr/results
 
-  Command: null # invoke bash command when processing is finished.
+  Command: null # filepath, otherwise use null: 
+                # invoke bash command when processing is finished.
                 # Use keyword $bestinvdir in your script. Gisola will 
                 # reserve this keyword to indicate the full path 
-                # of the best inversion directory 
+                # of the best inversion directory. 
+                # A very useful feature if you want to trigger 
+                # processes when a MT computation is finished. 
+                # For example, you can register the solution back to 
+                # your SeisComP program or use the FDSNWS-event service 
+                # from a dockerized version of SeisComP that ships 
+                # within Gisola-tools. In this case, you should use 
+                # event_sc.xml which is the solution in SC3ML format, 
+                # otherwise use event.xml which is in QuakeML format.
 
 # The Watcher Service monitors FDSNWS-event
 # for new events and triggers the auto MT procedure
@@ -329,11 +376,15 @@ Watcher:
     Timeout: 540 # must get associated with the Time Range
 
 # Apply your citation for the results generation
+# The map home page shows MT solutions that are above the Quality threshold.
+# If you use D4, all solutions will be shown, otherwise until threshold (included).
+# You can always view all solutions by applying the ?show=1 to the end of 
+# the URL of the map.html
 Citation:
   Agency: National Observatory of Athens - Institute of Geodynamics
   Website: http://bbnet.gein.noa.gr
   Logo: web/logo.png
-  Quality: B4 # choose threshold to view starting from A1 to D4
+  Quality: B4 # choose the threshold to view starting from A1 to D4
   Author: Gisola
   Version: 1.0
 ```
