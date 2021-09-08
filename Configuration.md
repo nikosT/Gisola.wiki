@@ -388,7 +388,6 @@ Watcher:
   # a better input of hypocenter. If Timeout passes and not better quality 
   # uncertainties occurred, trigger the MT calculation anyway. This must 
   # also comply with Range value (not more than it, <=Range).
-  # parameters.f90
   Quality: # uncertainty
     Time: 1
     Depth: 10 # km
