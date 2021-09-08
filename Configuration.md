@@ -116,7 +116,9 @@ Inventory:
   # if at least 3 sectors, with a maximum of 2 stations, are found, 
   # otherwise it will indicate an azimuthal error and it will stop the process. 
   # If more stations are found, than our limitation, then Gisola will sort 
-  # according to and retrieve only those that reach the limit. In our case,
+  # according to (i) priority value, ii) type: first Broadband, then Strong-Motion, 
+  # iii) the number of passed traces (NEZ), iv) lowest distance from the epicenter 
+  # and retrieve only those that reach the limit. In our case,
   # a minimum of 3*2=6 stations will be necessary, in order to continue 
   # with the MT procedure. This must also comply with the parameters defined 
   # in the parameters.f90 file within the inversion code.
