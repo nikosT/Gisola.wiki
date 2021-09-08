@@ -141,6 +141,7 @@ Stream:
   # should provide the token value, otherwise, use null.
   Service:
     - [FDSNWS, http://eida.gein.noa.gr, null]
+    - [FDSNWS, http://www.orfeus-eu.org, null]
 
   # The modules help to choose good quality waveforms. 
   # The possible values are: clip, mouse, snr, ppsd, ppsdoffline
@@ -157,14 +158,50 @@ Stream:
   # Recommended for real-time operation:
   # Modules: ['clip', 'ppsdoffline', 'mouse']
   # Recommended for past-time operation:
-  Modules: ['clip', 'ppsd', 'mouse']
+  # Modules: ['clip', 'ppsd', 'mouse']
+  Modules: ['clip', 'ppsdoffline', 'mouse']
 
-# Greens' Functions computation
+# Greens' Functions (GFs) computation
+# GFs are computed in real-time according to
+# event's location, previous rules, and MT search grid dimensions.
 Green:
+  # The operator can set different grids based on the size
+  # of event. Multiple grids could be triggered simultaneously.
+  # The best-correlated solution will be chosen, however, more time
+  # will be needed for finalizing the MT computation. You can
+  # have an adjustable grid by adding as many as you like
+  # inner distance and depth rules. Every rule has the
+  # form of minValue, maxValue, and stepValue in km.
+  # In the distance rules, the starting point is relevant to
+  # the init estimated location of the hypocenter, and a square will
+  # be generated where the location will be at the center of it.
+  # The above mechanism will be performed for each possible depth 
+  # (see below), leading to a cube of MT computations.
+  # For each point of the cube, time-shifted searches will be 
+  # calculated, leading finally to a 4D grid MT search and the 
+  # best-correlated solution will be chosen.
+  # In the depth rules the starting point is relevant to
+  # the init estimated depth of the hypocenter. And the 
+  # search continues in two directions; above and below it
+  # (auto limits to 1 km from the surface).
+  # For example, according to this configuration,
+  # if Mag==6.0, Gisola will trigger only the second rule,
+  # thus 1 grid will be generated. The grid points where 
+  # the MT calculations will be performed, will start 
+  # from 0 to 9 km with a step of 4 km starting from hypocenter location,
+  # meaning: 0, 4, 8 km from h. loc. in four directions (east,west,
+  # north,south), thus -8, -4, 0, 4, 8 (horizontally and vertically)
+  # 5x5=25 grid points (by the first distance rule)
+  # AND
+  # from 15 to 21 km with a step of 5 km starting from hypocenter location,
+  # meaning: 15, 20 km from h. loc. in four directions (east,west,
+  # north,south), thus -20, -15, 15, 20 (horizontally and vertically)
+  # and 4x4=16 grid points (by the second distance rule)
+  # leading to a total of 25+16=41 grid points per depth layer
 
   Grid:
-    - Rule: [4.0, 5.5] # mag condition
-      Distance:     # maxValue is NOT reached (+1 if you want to reach it)
+    - Rule: [4.0, 5.5] # magnitude condition
+      Distance:     # maxValue is NOT reached (+stepValue if you want to reach it)
         - [0,9,2]   # minValue, maxValue, stepValue in km
       Depth: # relevant to init depth
         - [0,31,2]
