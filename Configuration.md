@@ -1,4 +1,4 @@
-The most important part of Gisola is to set a representative configuration file. Gisola will try to reach the default pathname for the configuration file (./config.yaml). The operator can override the default path by appending the command with the `-c` flag and the new pathname. Gisola commands can be triggered with various configuration files. In that way, it is provided a quite adjustable software. For example the user can define various configurations for sub-regions or having different workspaces where the MT solutions are archived, etc.
+The most important part of Gisola is to set a representative configuration file. Gisola will try to reach the default pathname for the configuration file (./config.yaml). The operator can override the default path by appending the command with the `-c` flag and the new pathname. Gisola commands can be triggered with various configuration files. In that way, it is provided a quite adjustable software to fit in various use cases. For example the user can define various configurations for sub-regions or having different workspaces where the MT solutions are archived, etc.
 
 ```yaml
 Version: 1.0
