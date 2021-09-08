@@ -191,6 +191,7 @@ Citation:
   Agency: National Observatory of Athens - Institute of Geodynamics
   Website: http://bbnet.gein.noa.gr
   Logo: web/logo.png
+  Quality: B4 # choose threshold to view starting from A1 to D4
   Author: Gisola
   Version: 1.0
 ```
