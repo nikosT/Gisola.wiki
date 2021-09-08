@@ -49,10 +49,21 @@ Inventory:
     # NET2 * 0
     # NET * 1
     # You can set filepath to null not to take into account 
-    # the stations' evaluation
-    # If
+    # the stations' evaluation file
+    # If stations are not defined in the evaluation file or
+    # evaluation file is set to null, then these stations
+    # will be mapped with the default Priority value
+    # e.g. in our case, 2
+    # Inventory rules has the form of: minMag, maxMag, minPriority
+    # The Rules note which Priority class (and above) stations 
+    # to be used, based on the initial event's magnitude.
+    # For example, if 4.0<= Mag <=4.5, Gisola will use all stations 
+    # with Priority value >=3. According to our configuration, since
+    # default value=2, which excludes all stations that are not defined 
+    # in the evaluation file and from the evaluation file it includes 
+    # only those with Priority value >=3.
     Filepath: ./stations
-    Priority: 2  # default 2
+    Priority: 2  # default value
     Rules:
       - [4.0, 4.5, 3]
       - [4.6, 5.0, 3]
@@ -60,12 +71,26 @@ Inventory:
       - [5.9, 9.0, 5]
 
   # Accepted types of components
+  # Only these type of orientations will be
+  # considered (recommended not be altered)
   Components: ['Z23', 'Z12', '123', 'ZNE']
 
   # Retrieve channel types based on distance rules
-  # Distance rules has the form of: minMag, maxMag, minDist, maxDist, channels
+  # Distance rules has the form of: minMag, maxMag, 
+  # minDist (km), maxDist (km), channels
+  # Multiple rules can be used simultaneously.
+  # For example, if 5.1<= Mag <=5.5, Gisola will 
+  # retrieve stations within a range of: 40 km <= loc<= 300 km 
+  # where loc is the initial location (hypocenter) of the event
+  # and only for channel type of BH, HH (Broadband stations)
+  # AND
+  # retrieve stations within a range of: 20 km <= loc<= 100 km 
+  # where loc is the initial location (hypocenter) of the event
+  # and only for channel type of HN, EN (Strong-Motion stations)
+  # If for some reason (e.g. seismic network orientation), 
+  # you need to define a different set of Distance rules according
+  # to regional restrictions, another configuration file is needed
   Distance:
-    #- [3.5, 4.0, [5, 150, ['BH','HH']]]
     - [4.0, 5.0, [10, 250, ['BH','HH']]]
     - [5.1, 5.5, [40, 300, ['BH','HH']]]
     - [5.1, 5.5, [20,  100, ['HN','EN']]]  
@@ -73,6 +98,28 @@ Inventory:
     - [5.6, 6.0, [50, 150, ['HN','EN']]]  
     - [6.1, 9.0, [100, 700, ['BH','HH']]] 
 
+  # Azimuth has the form of: [minSectors, maxStations per sector]
+  # 8 sectors of 45 deg each are defined around the initial location
+  # (hypocenter) of the event. The first number indicates the number of
+  # sectors, where at least one station is found, to be considered.
+  # For example, a value of 1 indicates that proceed with the MT 
+  # calculation even there is only 1 sector coverage (weak station 
+  # azimuthal distribution) and easily reached. A value of 8 is the 
+  # maximum value, where it requests at least x stations per sector 
+  # for all sectors (strong azimuthal distribution) and might not be 
+  # easily reached (based on networks' regional limitation)
+  # We set a value of 3 at least sectors as a feasible case scenario.
+  # x stations: The next value indicates the number of stations that 
+  # is within the sector, in order to flag the sector as valid. 
+  # A null valid can be used, in order to use all possible stations found.
+  # At the above example, Gisola will continue the MT computations only 
+  # if at least 3 sectors, with a maximum of 2 stations, are found, 
+  # otherwise it will indicate an azimuthal error and it will stop the process. 
+  # If more stations are found, than our limitation, then Gisola will sort 
+  # according to and retrieve only those that reach the limit. In our case,
+  # a minimum of 3*2=6 stations will be necessary, in order to continue 
+  # with the MT procedure. This must also comply with the parameters defined 
+  # in the parameters.f90 file within the inversion code.
   Azimuth: [3,2] # sectors, stations per sector # null for all!
 
 # The Stream Service supports FDSNWS-station only and file in XML format (as mentioned in ObsPy documentation)
