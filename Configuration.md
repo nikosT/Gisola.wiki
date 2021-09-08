@@ -360,12 +360,26 @@ Notification:
                 # otherwise use event.xml which is in QuakeML format.
 
 # The Watcher Service monitors FDSNWS-event
-# for new events and triggers the auto MT procedure
+# for events and triggers the auto MT procedure
+# Range defines the time window of events search and retrieval
+# Time window starts from Range to NOW -Playback -tl sec
+# tl, is the time window of inversion for the specific event
+# You can set Playback if you want to re-produce past time.
+# Set Playback to 0, for real-time procedure. 
+# Set Historical to false if you want to retrieve the best 
+# hypocenter origin estimation, otherwise, it will re-produce 
+# the origins as it would happen in real-time scenario. Only 
+# useful for playback, and only if you want to reproduce the
+# exact same behavior, otherwise set to false and retrieve the 
+# best hypocenter origin. The Geobox restricts MTs calculations 
+# to events that are within it. You can use different configuration
+# files with different Geobox value to indicate regional-specific 
+# configuration. Use null to bypass the restriction.
 Watcher:
-  Magnitudetype: MLh # or null if not specifications is wanted
+  Magnitudetype: MLh # set specific hypocenter magnitude type or null for all
   Range: 540 # check interval in sec
-  Playback: 0 # set sec for historic run
-  Historical: true # set playback option
+  Playback: 0 # set sec for past-time run
+  Historical: false # use this only if Playback is not zero and you want to reproduce the exact scenario
   Geobox: (20.3054,37.2037), (22.4079,33.6323), (27.0569,33.8793), (30.3113,35.8225), (27.4245,41.5998), (24.9779,42.0729), (21.7796,41.8349), (18.6751,40.6285), (20.3054,37.2037) # null indicates not bounds
   Quality: # uncertainty
     Time: 1
