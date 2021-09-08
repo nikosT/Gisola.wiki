@@ -381,13 +381,21 @@ Watcher:
   Playback: 0 # set sec for past-time run
   Historical: false # use this only if Playback is not zero and you want to reproduce the exact scenario
   Geobox: (20.3054,37.2037), (22.4079,33.6323), (27.0569,33.8793), (30.3113,35.8225), (27.4245,41.5998), (24.9779,42.0729), (21.7796,41.8349), (18.6751,40.6285), (20.3054,37.2037) # null indicates not bounds
+  # Quality is useful only for real-time or past-time (with Historical 
+  # set to true) scenarios. It indicates the limits of the uncertainty 
+  # of Time, Depth, Latitude, Longitude, and Magnitude in order to 
+  # trigger the MT computation. This is useful, if you want to wait for 
+  # a better input of hypocenter. If Timeout passes and not better quality 
+  # uncertainties occurred, trigger the MT calculation anyway. This must 
+  # also comply with Range value (not more than it, <=Range).
+  # parameters.f90
   Quality: # uncertainty
     Time: 1
     Depth: 10 # km
     Latitude: 15
     Longitude: 15
     Magnitude: 0.3
-    Timeout: 540 # must get associated with the Time Range
+    Timeout: 540 # must get associated with the Range value (<=Range)
 
 # Apply your citation for the results generation
 # The map home page shows MT solutions that are above the Quality threshold.
