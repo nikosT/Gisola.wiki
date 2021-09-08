@@ -16,7 +16,7 @@ Inventory:
   # in FIFO order. At the below example first, it will try to retrieve
   # the metadata from the first entry, then it will merge the results
   # from the second service etc.
-  # Format is: [FDSNWS, url, token] or [StationXML, file.xml] 
+  # Format is: [FDSNWS, url, token] and/or [StationXML, file.xml] 
   # When FDSNWS-station is used, you have to set null to the 3rd variable
   # since no restricted metadata exist and no token is needed. Also, the
   # most updated inventory will be retrieved from the FDSNWS hosts, 
@@ -100,8 +100,8 @@ Inventory:
 
   # Azimuth has the form of: [minSectors, maxStations per sector]
   # 8 sectors of 45 deg each are defined around the initial location
-  # (hypocenter) of the event. The first number indicates the number of
-  # sectors, where at least one station is found, to be considered.
+  # (hypocenter) of the event. The first number indicates the number 
+  # of sectors, where at least one station is found, to be considered.
   # For example, a value of 1 indicates that proceed with the MT 
   # calculation even there is only 1 sector coverage (weak station 
   # azimuthal distribution) and easily reached. A value of 8 is the 
@@ -111,28 +111,45 @@ Inventory:
   # We set a value of 3 at least sectors as a feasible case scenario.
   # x stations: The next value indicates the number of stations that 
   # is within the sector, in order to flag the sector as valid. 
-  # A null valid can be used, in order to use all possible stations found.
-  # At the above example, Gisola will continue the MT computations only 
-  # if at least 3 sectors, with a maximum of 2 stations, are found, 
-  # otherwise it will indicate an azimuthal error and it will stop the process. 
-  # If more stations are found, than our limitation, then Gisola will sort 
-  # according to (i) priority value, ii) type: first Broadband, then Strong-Motion, 
-  # iii) the number of passed traces (NEZ), iv) lowest distance from the epicenter 
+  # A null valid can be used, in order to use all possible stations 
+  # found. At the above example, Gisola will continue the MT 
+  # computations only if at least 3 sectors, with a maximum of 2 
+  # stations, are found, otherwise it will indicate an azimuthal error
+  # and it will stop the process. If more stations are found, than the 
+  # limitation, the Gisola will sort according to (i) priority value, 
+  # ii) type: first Broadband, then Strong-Motion, iii) the number of 
+  # passed traces (NEZ), iv) lowest distance from the epicenter 
   # and retrieve only those that reach the limit. In our case,
   # a minimum of 3*2=6 stations will be necessary, in order to continue 
-  # with the MT procedure. This must also comply with the parameters defined 
-  # in the parameters.f90 file within the inversion code.
-  Azimuth: [3,2] # sectors, stations per sector # null for all!
+  # with the MT procedure. This must also comply with the parameters 
+  # defined in the parameters.f90 file within the inversion code.
+  Azimuth: [3,2] # sectors, stations per sector
 
-# The Stream Service supports FDSNWS-station only and file in XML format (as mentioned in ObsPy documentation)
+# The Stream refers to the seismic waveforms
 Stream:
-  # If you add more that one FDSNWS Hosts, results will be merged according to ObsPy's policy
-  # Service can have a value of: FDSNWS, SDS
-  # FDSNWS accepts multiple hosts but SDS only one
+  # Supported types of retrieval services can be the FDSNWS-dataselect, 
+  # SeedLink, and/or SDS archive path. You can use as many services as
+  # you want and the seismic waveforms will be merged by looking 
+  # in FIFO order. At the below example first, it will try to retrieve
+  # the seismic waveforms from the first entry, then it will merge the 
+  # results from the second service etc.
+  # Format is: [FDSNWS, url, token], [SeedLink, URL], and/or [SDS, path]
+  # For realtime operation is recommended a SeedLink service. However, 
+  # it takes more time than the other services. The more service you add 
+  # the more time is required before it process to the next phase.
+  # If you need to use restricted data from the FDSNWS-dataselect, you
+  # should provide the token value, otherwise, use null.
   Service:
     - [FDSNWS, http://eida.gein.noa.gr, null]
 
-  # filter data by these modules
+  # The modules help to choose good quality waveforms. 
+  # The possible values are: snr, clip, ppsd, ppsdoffline, mouse
+  clip: real-time check for clipped waveforms (based on module's threshold)
+  mouse: checks of long disturbances so-called mouses are occurred
+  ppsd: real-time check by comparing Power Spectral Densities (based 
+  # on module's threshold). This module requires 1-hour of data before
+  # event. Thus, more time will be needed to finalize the MT computation
+
   Modules: ['clip', 'ppsd', 'mouse']
 
 # Greens' Functions computation
