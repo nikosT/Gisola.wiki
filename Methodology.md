@@ -8,7 +8,19 @@
 </p>
 
 ## Process Flow
-### Check for new events
+### Trigger Moment Tensor (MT) calculation
+
+### Select stations' metadata
+
+### Retrieve seismic waveforms
+
+### Compute Green's Functions (GFs)
+
+### Compute Inversions
+
+### Plot and Distribute Results 
+
+
 
 
 ## Usage Schema
