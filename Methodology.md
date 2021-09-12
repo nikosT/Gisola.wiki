@@ -7,6 +7,10 @@
 </a>
 </p>
 
+## Process Flow
+### Check for new events
+
+
 ## Usage Schema
 
 <p align="center">
