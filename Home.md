@@ -7,7 +7,7 @@ You can use Gisola to:
 ### Funding
 This project is implemented under the Research Program: "Supporting Researchers with Emphasis on Young Researchers - Round B", Operational Program "Human Resource Development, Education and Lifelong Learning", National Strategic Reference Framework [NSRF] 2014-2020 (Implementation Period: 2020-2021), Greece.
 
-## [Material](https://github.com/nikosT/Gisola/wiki/Material)
+## [Methodology](https://github.com/nikosT/Gisola/wiki/Methodology)
 
 ## [Installation](https://github.com/nikosT/Gisola/wiki/Installation)
 
