@@ -18,7 +18,12 @@
 
 ### Compute Inversions
 
-### Plot and Distribute Results 
+### Plot and Distribute Results
+<p align="center">
+<a href="https://github.com/nikosT/Gisola/blob/main/material/plots.png">
+<img src="https://github.com/nikosT/Gisola/blob/main/material/plots.png" width="90%"/>
+</a>
+</p>
 
 
 
