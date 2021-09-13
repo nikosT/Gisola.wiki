@@ -18,6 +18,6 @@ This project is implemented under the Research Program: "Supporting Researchers 
 ## [Plugins and Modules](https://github.com/nikosT/Gisola/wiki/Plugins-and-Modules)
 
 ## Quick Start
-* Install software and run benchmark test
+* Install software and run benchmark test.
 * Try the use case of NOA by applying the configuration files as they are provided [here](https://bbnet.gein.noa.gr/gisola/configuration).
 * Modify the configuration accordingly for your needs (e.g. different network distribution, etc.)
