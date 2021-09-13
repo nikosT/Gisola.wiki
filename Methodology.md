@@ -19,6 +19,9 @@
 ### Compute Inversions
 
 ### Plot and Distribute Results
+Four figures are plotted. Upper-right contour plot describes the correlation with resulting focal mechanisms of the best centroid position at each spatio-temporal grid point, and the other three plots upper-left, botton-left, and bottom-right are one horizontal (top view) and two vertical cross-sections (south-to-north and east-to-west) of the 3-D search grid, respectively.
+
+
 <p align="center">
 <a href="https://github.com/nikosT/Gisola/blob/main/material/plots.png">
 <img src="https://github.com/nikosT/Gisola/blob/main/material/plots.png" width="90%"/>
