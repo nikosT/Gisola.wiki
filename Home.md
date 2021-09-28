@@ -23,7 +23,7 @@
 
 
 ### Funding
-This project is implemented with the collaboration of the Institute of Geodynamics of the [National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/), under the Research Program: "Supporting Researchers with Emphasis on Young Researchers - Round B", Operational Program "Human Resource Development, Education and Lifelong Learning", National Strategic Reference Framework [NSRF] 2014-2020 (Implementation Period: 2020-2021), Greece.
+This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/), under the Research Program: "Supporting Researchers with Emphasis on Young Researchers - Round B", Operational Program "Human Resource Development, Education and Lifelong Learning", National Strategic Reference Framework [NSRF] 2014-2020 (Implementation Period: 2020-2021), Greece.
 
 
 
