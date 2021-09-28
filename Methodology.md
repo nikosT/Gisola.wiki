@@ -39,6 +39,12 @@ operator and sources redundancy in failover cases
 * Filter waveforms based on check modules:
 signal-to-noise, clipping, long-period disturbances
 (mouse), ppsd (propabilistic power spectral densities) -realtime or offline-
+<p align="center">
+<a href="https://github.com/nikosT/Gisola/blob/main/material/streams.png">
+<img src="https://github.com/nikosT/Gisola/blob/main/material/streams.png" width="70%"/>
+</a>
+</p>
+
 * Apply Azimuthal coverage filtering. Number of
 sectors (that contain at least one station) in order
 to continue the MT calculation and the number of
@@ -51,23 +57,79 @@ strong-motion, iii) number of QC passed
 components, iv) lower distance from epicenter
 <p align="center">
 <a href="https://github.com/nikosT/Gisola/blob/main/material/map.png">
-<img src="https://github.com/nikosT/Gisola/blob/main/material/map.png" width="90%"/>
+<img src="https://github.com/nikosT/Gisola/blob/main/material/map.png" width="70%"/>
 </a>
 </p>
 
 ### Compute Green's Functions (GFs)
+* Green’s Functions are computed by a recent
+version of the Axitra, highlighting the power of
+simultaneous processing in the CPU domain
+* Adjustable 3-D spatial MT solution search grid
+based on Magnitude size
+* Operator can submit multiple grids for the same
+magnitude size range
+* Operator can define different applications (sparse,
+dense matrix based on needs)
+* Crustal models are set on specific geographical
+areas or null for any case (default)
+* Multiple crustal models can be defined and
+calculated. In this case, the program will choose to
+submit the best crustal model, according to the
+higher variance reduction value of the MT solution
+that will be produced
+* Multiple crustal models for multiple grids is also
+supported
 
 ### Compute Inversions
+* GPU-based multiprocessing implementation
+* With automatic fallback to CPU-based
+multiprocessing in case of GPU hardware absence
+* Newer version of code with sub-programs
+unification, to minimize I/O operations
+* 3 Types of Rules: i) Time search shifts (4 th
+dimension of MT grid search) ii) Seconds of
+inversion procedure iii) Frequencies where the
+inversion procedure occurs
+* 4-D spatio-temporal MT grid search
+* Map View of best correlations (for best depth and
+best correlated time search)
+* South-to-North and East-to-West Vertical
+Cross-Section view of best correlations (for best
+correlated time search)
+* Time-Depth view of best correlations (for best
+centroid position)
+<p align="center">
+<a href="https://github.com/nikosT/Gisola/blob/main/material/misfit.png">
+<img src="https://github.com/nikosT/Gisola/blob/main/material/misfit.png" width="70%"/>
+</a>
+</p>
 
 ### Plot and Distribute Results
+* Render an HTML webpage with the evaluated
+results
+* Publish results in different formats e.g. [QuakeML](https://quake.ethz.ch/quakeml/),
+ASCII text format etc
+* E-mail Notification with the best Moment Tensor
+solution
+* Apply user-defined script e.g. Focal Mechanism
+computation ingestion in [SeisComP](https://www.seiscomp.de/)
+
 Four figures are plotted. Upper-right contour plot describes the correlation with resulting focal mechanisms of the best centroid position at each spatio-temporal grid point, and the other three plots upper-left, botton-left, and bottom-right are one horizontal (top view) and two vertical cross-sections (south-to-north and east-to-west) of the 3-D search grid, respectively.
 
 <p align="center">
 <a href="https://github.com/nikosT/Gisola/blob/main/material/plots.png">
-<img src="https://github.com/nikosT/Gisola/blob/main/material/plots.png" width="90%"/>
+<img src="https://github.com/nikosT/Gisola/blob/main/material/plots.png" width="70%"/>
 </a>
 </p>
 
+An auto-generated Map home page ships with Gisola suite.
+
+<p align="center">
+<a href="https://github.com/nikosT/Gisola/blob/main/material/screenshot.png">
+<img src="https://github.com/nikosT/Gisola/blob/main/material/screenshot.png" width="70%"/>
+</a>
+</p>
 
 
 
