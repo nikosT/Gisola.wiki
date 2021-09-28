@@ -409,3 +409,10 @@ Citation:
   Author: Gisola
   Version: 1.0
 ```
+
+## National Observatory of Athens (NOA) Case Study
+* Install the software and run the benchmark test.
+* Try the use case of NOA (for the evaluation experiment) by applying the configuration files as they are provided [here](https://bbnet.gein.noa.gr/gisola/configuration).
+* For quicker results (e.g. real-time operation) it is recommended to apply the ```ppsdoffline``` module instead of ```ppsd```.
+* Modify the configuration accordingly for your needs (e.g. different network distribution, etc.).
+
