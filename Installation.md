@@ -52,6 +52,8 @@ The source code of Gisola consists of Python (mostly), gfortran (for Green's Fun
     * Before running any of the compilations be sure that the paths to gfortran and/or nvfortran are correct inside the `core/green/Makefile` and the `core/inversion/Makefile`. Default values are set up.
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
     * If you experience a segmentation fault (when using the `gfortran`), you should run in terminal: `ulimit -s unlimited`, each time you run a terminal session. For this reason you could add this command permanently in the `~/.bashrc` or `~/.bash_profile` file.
+    * If you would like to view all MT solutions even when Quality Threshold is enabled, append "?show=1" at the end of the Gisola Map URL.
+    * If you navigate via a Smart Phone or Tablet, for better experience you should set the option "Request Desktop Mode" in your web browser settings.
 
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
 1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2.
