@@ -17,7 +17,7 @@ View our comprehensive presentation [here](https://github.com/nikosT/Gisola/blob
 * Real-Time, Playback or Event-specific operations
 are supported with adjustable parameters
 * Filter events based on magnitude characteristics,
-origin’s quality metrics and geographical
+origin's quality metrics and geographical
 restrictions
 
 ### Select stations' metadata
@@ -31,7 +31,7 @@ blacklisting
 * Use only accepted type of components, specified in
 configuration
 * Filter inventory based on Distance Rules
-* Distance Rule is triggered by the origin’s
+* Distance Rule is triggered by the origin's
 magnitude and indicates the range in km and
 channel type of the accepted stations. Multiple
 rules can be appended
@@ -48,6 +48,7 @@ signal-to-noise, clipping, long-period disturbances
 <img src="https://github.com/nikosT/Gisola/blob/main/material/streams.png" width="70%"/>
 </a>
 </p>
+* Remove instrument response and downsample signals (based on the selected inversion time windows)
 
 * Apply Azimuthal coverage filtering. Number of
 sectors (that contain at least one station) in order
@@ -66,7 +67,7 @@ components, iv) lower distance from epicenter
 </p>
 
 ### Compute Green's Functions (GFs)
-* Green’s Functions are computed by a recent
+* Green's Functions are computed by a recent
 version of the Axitra, highlighting the power of
 simultaneous processing in the CPU domain
 * Adjustable 3-D spatial MT solution search grid
