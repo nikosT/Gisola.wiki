@@ -1,6 +1,5 @@
 
-<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="70%"/></a></p>
-
+<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
 
 ## [Methodology](https://github.com/nikosT/Gisola/wiki/Methodology)
 
@@ -12,7 +11,7 @@
 
 ## [Plugins and Modules](https://github.com/nikosT/Gisola/wiki/Plugins-and-Modules)
 
-### Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
+## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
 You can always contribute to the project by submitting a [Pull Request (PR)](https://github.com/nikosT/Gisola/pulls):
 
@@ -22,7 +21,7 @@ You can always contribute to the project by submitting a [Pull Request (PR)](htt
 
 
 
-### Funding
+## Funding
 This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/), under the Research Program: "Supporting Researchers with Emphasis on Young Researchers - Round B", Operational Program "Human Resource Development, Education and Lifelong Learning", National Strategic Reference Framework [NSRF] 2014-2020 (Implementation Period: 2020-2021), Greece.
 
 
