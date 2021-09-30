@@ -215,3 +215,4 @@ optional arguments:
 * Event commands (`--event`, `--event-xml`, `--event-file`, `--datetime-range`) can be combined together.
 * The Station command `--station` can be used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
 * You can use multiple simultaneous cron-jobs in order to run different configuration files. This could be useful if you want to run different setups based on (i) regions, (ii) quality (sparse/dense 4D MT grid search), (iii) event catalog (FDSNWS-event service)
+* If you would like to view all MT solutions even when Quality Threshold is enabled, append "?show=1" at the end of the Gisola Map URL.
