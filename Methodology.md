@@ -43,12 +43,13 @@ operator and sources redundancy in failover cases
 * Filter waveforms based on check modules:
 signal-to-noise, clipping, long-period disturbances
 (mouse), ppsd (propabilistic power spectral densities) -realtime or offline-
+* Remove instrument response and downsample signals (based on the selected inversion time windows)
 <p align="center">
 <a href="https://github.com/nikosT/Gisola/blob/main/material/streams.png">
 <img src="https://github.com/nikosT/Gisola/blob/main/material/streams.png" width="70%"/>
 </a>
 </p>
-* Remove instrument response and downsample signals (based on the selected inversion time windows)
+
 
 * Apply Azimuthal coverage filtering. Number of
 sectors (that contain at least one station) in order
