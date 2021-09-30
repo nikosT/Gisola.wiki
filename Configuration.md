@@ -303,6 +303,8 @@ Inversion:
   # leading to a time kvantum of 246.76/8192=0.03 sec. Thus, -67*0.03=-2.01 sec
   # to 5.01 sec with a step of 0.3 sec. A total of 24 time points for each 3D grid point.
   # In our case would lead to 24*1271 grid points= 30504 MT inversions.
+  # Time Shifts must also comply with the parameters defined in the 
+  # parameters.f90 file within the inversion code.
   TimeShift:
     - [4.0, 4.5, [-67, 10, 167]] # must be the same as the one in parameters.f90
     - [4.6, 5.5, [-51, 10, 161]]
