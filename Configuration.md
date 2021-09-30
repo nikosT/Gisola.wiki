@@ -407,7 +407,9 @@ Citation:
   Agency: National Observatory of Athens - Institute of Geodynamics
   Website: http://bbnet.gein.noa.gr
   Logo: web/logo.png
-  Quality: B4 # choose the threshold to view starting from A1 to D4
+  # choose the threshold to view starting from A1 to D4
+  # add "?show=1" at the end of the Gisola Map URL to view all results (without the Quality Threshold)
+  Quality: B4 
   Author: Gisola
   Version: 1.0
 ```
