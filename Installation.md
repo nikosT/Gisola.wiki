@@ -25,6 +25,7 @@ The source code of Gisola consists of Python (mostly), gfortran (for Green's Fun
     * The OpenACC model is used for GPU but it will fall back to CPU _(if GPU not found)_.
     * In the inversion procedure, we observed much faster (11x faster) execution time when using the OpenACC standard which is linked to NVFORTRAN, comparing to the OpenMP standard which is linked to GFORTRAN.
     * You can modify the [core/green/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/green/Makefile) and [core/inversion/Makefile](https://github.com/nikosT/Gisola/blob/main/src/core/inversion/Makefile) to serve your needs.
+    * E-mail notification currently runs with SMTP service. Unless you already support this service, you might need to install `apt install mailutils ssmtp` and modify `/etc/ssmtp/ssmtp.conf file accordingly.
 
 ## Installation
 1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip).
