@@ -49,6 +49,15 @@ The source code of Gisola consists of Python (mostly), gfortran (for Green's Fun
     ```
     You should see now the `isola` executable
 
+5. Activate conda environment and set stack to unlimited (add it permanently in `~/.bashrc` or `~/.bash_profile` file)
+    ```bash
+   # Gisola: inversion core dump issue fix
+   # set stack size to unlimited (check: ulimit -a)
+   ulimit -s unlimited
+
+   conda activate gisola
+    ```
+
 * Comments
     * Before running any of the compilations be sure that the paths to gfortran and/or nvfortran are correct inside the `core/green/Makefile` and the `core/inversion/Makefile`. Default values are set up.
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
