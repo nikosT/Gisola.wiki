@@ -78,8 +78,8 @@ Evaluate setup by running the benchmark:
 cd src;
 # run benchmark 
 # MT solution should similar to http://bbnet.gein.noa.gr/gisola/realtime/2020/noa2020vipzs/2021-06-26T00:02:43.021063Z/output
-python3 gisola.py -c ../test/config.yaml --event-xml ../test/benchmark/event.xml
+./gisola.py -c ../test/config.yaml --event-xml ../test/benchmark/event.xml
 
 # after a successful run, Gisola can look up the event by its id, select it and then revise it (e.g. by removing one station from processing)
-python3 gisola.py -c ../test/config.yaml -e noa2020vipzs --revise -s HL.KLV --remove
+./gisola.py -c ../test/config.yaml -e noa2020vipzs --revise -s HL.KLV --remove
 ```
