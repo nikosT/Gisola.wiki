@@ -1,12 +1,16 @@
 The source code of Gisola consists of Python (mostly), gfortran (for Green's Functions and Inversion procedure), and Web languages (HTML5, Javascript, etc.) for the web suite. Currently, the Gisola-tools use the `docker` containers technology. The Python implementation has been developed inside a `conda` environment.
 
+## Download and/or clone repository
+You can always clone both code and wiki repositories by running, respectively:
+*    `git clone https://github.com/nikosT/Gisola.git`
+*    `git clone https://github.com/nikosT/Gisola.wiki.git`
+
 ## Hardware Requirements
 * The software is developed in a manner to be able to be deployed from PC/Laptop to High-Performance Servers with or without a GPU device.
 * Currently, it supports only Linux OS.
 * The GPU device must support the OpenACC standard such as NVidia or AMD, however, we have only tested a NVidia GPU device.
 
 ## Prerequisites
-
 1. Install `conda` ([here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)). Tested on v. 4.10.0.
 2. Install `gfortran` ([here](https://askubuntu.com/questions/1214032/how-to-install-fortran-on-ubuntu)). Tested on v. 9.3.0.
 3. _(optional)_ Install `nvfortran` from the `NVIDIA HPC SDK` ([here](https://developer.nvidia.com/nvidia-hpc-sdk-209-downloads)). Tested on v. 20.9.
@@ -62,10 +66,7 @@ The source code of Gisola consists of Python (mostly), gfortran (for Green's Fun
     * Before running any of the compilations be sure that the paths to gfortran and/or nvfortran are correct inside the `core/green/Makefile` and the `core/inversion/Makefile`. Default values are set up.
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
     * If you experience a segmentation fault (when using the `gfortran`), you should run in terminal: `ulimit -s unlimited`, each time you run a terminal session. For this reason, you could add this command permanently in the `~/.bashrc` or `~/.bash_profile` file.
-    * If you navigate via a Smart Phone or Tablet, for better experience you should set the option "Request Desktop Mode" in your web browser settings.
-    * You can always clone both code and wiki repositories by running, respectively:
-    `git clone https://github.com/nikosT/Gisola.git`
-    `git clone https://github.com/nikosT/Gisola.wiki.git`
+    * If you navigate via a Smart Phone or Tablet, for a better experience you should set the option "Request Desktop Mode" in your web browser settings.
 
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
 1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2.
