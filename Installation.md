@@ -63,6 +63,9 @@ The source code of Gisola consists of Python (mostly), gfortran (for Green's Fun
     * In case you want to retry compilations, always type `make clean` before you compile in any of the models.
     * If you experience a segmentation fault (when using the `gfortran`), you should run in terminal: `ulimit -s unlimited`, each time you run a terminal session. For this reason, you could add this command permanently in the `~/.bashrc` or `~/.bash_profile` file.
     * If you navigate via a Smart Phone or Tablet, for better experience you should set the option "Request Desktop Mode" in your web browser settings.
+    * You can always clone both code and wiki repositories by running, respectively:
+    `git clone https://github.com/nikosT/Gisola.git`
+    `git clone https://github.com/nikosT/Gisola.wiki.git`
 
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
 1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2.
