@@ -1,7 +1,7 @@
 The source code of Gisola consists of Python (mostly), gfortran (for Green's Functions and Inversion procedure), and Web languages (HTML5, Javascript, etc.) for the web suite. Currently, the Gisola-tools use the `docker` containers technology. The Python implementation has been developed inside a `conda` environment.
 
 ## Download and/or clone repository
-You can always clone both code and wiki repositories by running, respectively:
+You can always clone `code` and `wiki` repositories by running, respectively:
 *    `git clone https://github.com/nikosT/Gisola.git`
 *    `git clone https://github.com/nikosT/Gisola.wiki.git`
 
