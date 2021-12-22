@@ -216,3 +216,18 @@ optional arguments:
 * The Station command `--station` can be used multiple times and can be inverted by attaching the `--remove`. However, running both `--station` and `--station --remove` on the same execution is not possible.
 * You can use multiple simultaneous cron-jobs in order to run different configuration files. This could be useful if you want to run different setups based on (i) regions, (ii) quality (sparse/dense 4D MT grid search), (iii) event catalog (FDSNWS-event service)
 * If you would like to view all MT solutions even when Quality Threshold is enabled, append "?show=1" at the end of the Gisola Map URL.
+
+# PPSD tool (offline use)
+* As a side product to Gisola, PPSD tool is implemented, so that the operator can determine frequently (e.g. daily) the quality of its network and stations (based on the PPSD metric and the determined threshold).
+
+## Usage Example
+* Run application once per day and create a folder with the quality (based on PPSD) of the specific station.
+```bash
+cd /home/user/tools/ppsd_app; 
+python3 ./ppsd_app.py -c ../../src/config.yaml
+```
+
+* Folder should be updated frequently (e.g. daily) with a cron job.
+```bash
+@daily source /home/user/.bash_profile; 
+```
