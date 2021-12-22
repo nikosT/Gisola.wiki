@@ -15,6 +15,8 @@
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
 
+## More Info
+
 * Gisola presentation received the Virtual Outstanding Student and PhD candidate Presentation (vOSPP) Award 2021! #egu2021 https://www.egu.eu/awards-medals/ospp-award/2021/
 
 * Gisola presented in EGU General Assembly 2021 and FOSSCOMM 2021
