@@ -9,7 +9,7 @@
 
 ## [Usage](https://github.com/nikosT/Gisola/wiki/Usage)
 
-## [Plugins and Modules](https://github.com/nikosT/Gisola/wiki/Plugins-and-Modules)
+## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
 
 ## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
