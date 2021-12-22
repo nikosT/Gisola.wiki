@@ -1,9 +1,9 @@
 # Status
 The modules help to choose good quality waveforms. 
 The possible values are: clip, mouse, snr, ppsd, ppsdoffline
+* **snr**: real-time check for clipped waveforms (based on module's threshold)
 * **clip**: real-time check for clipped waveforms (based on module's threshold)
 * **mouse**: real-time check for disturbances so-called mouses
-* **snr**: real-time check for clipped waveforms (based on module's threshold)
 * **ppsd**: real-time check by comparing Power Spectral Densities (based 
 on module's threshold). This module requires 1-hour of data before
 event. Thus, more time will be needed to finalize the MT computation
