@@ -1,3 +1,20 @@
+The modules help to choose good quality waveforms. 
+The possible values are: clip, mouse, snr, ppsd, ppsdoffline
+* clip: real-time check for clipped waveforms (based on module's threshold)
+* mouse: real-time check for disturbances so-called mouses
+* snr: real-time check for clipped waveforms (based on module's threshold)
+* ppsd: real-time check by comparing Power Spectral Densities (based 
+on module's threshold). This module requires 1-hour of data before
+event. Thus, more time will be needed to finalize the MT computation
+* ppsdoffline: The same mechanism reads a directory with PPSD values
+per station. Thus, a cronjob needs to run (e.g. daily) to update them.
+Currently, it can be used for realtime operation (keeps no history).
+Use an empty list [] if no modules need to be set.
+Recommended for real-time operation:
+Modules: ['clip', 'ppsdoffline', 'mouse']
+Recommended for past-time operation:
+Modules: ['clip', 'ppsd', 'mouse']
+
 # Signal-to-Noise Ratio (SNR) Detection
 * As low SNR in seismic recordings is very often a primary factor of performance degradation, we implemented an SNR detector in order to identify and remove traces with low seismic energy. The SNR is calculated in the time domain using a specific duration window before and after the P-arrival, employing a classic STA/LTA algorithm (e.g. Trnkoczy, 2012).<br>
 _Trnkoczy, A. (2012). Understanding and parameter setting of STA/LTA trigger algorithm. In New Manual of Seismological Observatory Practice 2 (NMSOP-2), P. Bormann, ed. (GFZ German Research Centre for Geosciences), p. 20 pp._
