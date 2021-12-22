@@ -9,10 +9,9 @@
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
 
+## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
 <p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
-
-## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
 You can always contribute to the project by submitting a [Pull Request (PR)](https://github.com/nikosT/Gisola/pulls):
 
