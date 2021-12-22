@@ -71,7 +71,10 @@ You can always clone `code` and `wiki` repositories by running, respectively:
 ## Gisola Tools - Enabling SeisComP MySQL database, FDSNWS-event and scolv
 1. Install `docker` ([here](https://docs.docker.com/engine/install)). Tested on v. 20.10.2.
 2. Install `docker-compose` ([here](https://docs.docker.com/compose/install)). Tested on v. 1.25.5.
-3. `cd tools/seiscomp; docker-compose up -d`
+3. Edit `tools/seiscomp/docker-compose.yml` accordingly.
+4. `cd tools/seiscomp; docker-compose up -d`.
+5. Edit `tools/proxy/docker-compose.yml` accordingly. (if you need to use a proxy, default to not recommended)
+6. `cd tools/proxy; docker-compose up -d`. (if you need to use a proxy, default to not recommended)
 
 ## Test Functionality
 Evaluate setup by running the benchmark:
