@@ -121,6 +121,8 @@ solution
 * Apply user-defined script e.g. Focal Mechanism
 computation ingestion in [SeisComP](https://www.seiscomp.de/)
 
+* Comment: When it can not plot the full MT, it falls back to DC plotting of the MT solution.
+
 Four figures are plotted. Upper-right contour plot describes the correlation with resulting focal mechanisms of the best centroid position at each spatio-temporal grid point, and the other three plots upper-left, botton-left, and bottom-right are one horizontal (top view) and two vertical cross-sections (south-to-north and east-to-west) of the 3-D search grid, respectively.
 
 <p align="center">
