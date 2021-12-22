@@ -23,8 +23,8 @@ You can always contribute to the project by submitting a [Pull Request (PR)](htt
 
 
 ## Funding
-This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/). 
-This research is cofinanced by Greece and the European Union (European Social Fund—ESF) through the Operational Program "Human Resources Development, Education and Lifelong Learning 2014–2020" in the context of the project “GISOLA: A High Performance Computing application for real-time Moment Tensor inversion" (MIS 5049562).
+* This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/). 
+* This research is cofinanced by Greece and the European Union (European Social Fund—ESF) through the Operational Program "Human Resources Development, Education and Lifelong Learning 2014–2020" in the context of the project “GISOLA: A High Performance Computing application for real-time Moment Tensor inversion" (MIS 5049562).
 
 
 
