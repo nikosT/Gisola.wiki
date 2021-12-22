@@ -1,6 +1,4 @@
 
-<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
-
 ## [Methodology](https://github.com/nikosT/Gisola/wiki/Methodology)
 
 ## [Installation](https://github.com/nikosT/Gisola/wiki/Installation)
@@ -10,6 +8,9 @@
 ## [Usage](https://github.com/nikosT/Gisola/wiki/Usage)
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
+
+
+<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
 
 ## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
