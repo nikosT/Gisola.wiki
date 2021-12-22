@@ -15,13 +15,6 @@
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
 
-## More Info
-
-* Gisola presentation received the Virtual Outstanding Student and PhD candidate Presentation (vOSPP) Award 2021! #egu2021 https://www.egu.eu/awards-medals/ospp-award/2021/
-
-* Gisola presented in EGU General Assembly 2021 and FOSSCOMM 2021
-Watch the presentation here: https://www.youtube.com/watch?v=wqoSDMYNqMY (in Greek)
-
 ## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
 You can always contribute to the project by submitting a [Pull Request (PR)](https://github.com/nikosT/Gisola/pulls):
@@ -31,6 +24,13 @@ You can always contribute to the project by submitting a [Pull Request (PR)](htt
 * Share useful modules (internal Python code), plugins (external code), and Bash scripts
 
 <p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
+
+## More Info
+
+* Gisola presentation received the Virtual Outstanding Student and PhD candidate Presentation (vOSPP) Award 2021! #egu2021 https://www.egu.eu/awards-medals/ospp-award/2021/
+
+* Gisola presented in EGU General Assembly 2021 and FOSSCOMM 2021
+Watch the presentation here: https://www.youtube.com/watch?v=wqoSDMYNqMY (in Greek)
 
 ## License
 Unless defined otherwise in the files, GPLv3 is set. In any case, it's open-source and free to use.
