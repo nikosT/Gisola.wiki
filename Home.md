@@ -11,14 +11,14 @@
 
 ## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
-<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
-
 You can always contribute to the project by submitting a [Pull Request (PR)](https://github.com/nikosT/Gisola/pulls):
 
 * Share your 1D crustal models by following the template [here](https://github.com/nikosT/Gisola/tree/main/src/crustals)
 * Share New HTML templates  for MT solutions overview
 * Share useful modules (internal Python code), plugins (external code), and Bash scripts
 
+
+<p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
 
 
 ## Funding
