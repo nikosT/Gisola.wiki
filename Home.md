@@ -30,21 +30,14 @@ You can always contribute to the project by submitting a [Pull Request (PR)](htt
 * Share New HTML templates  for MT solutions overview
 * Share useful modules (internal Python code), plugins (external code), and Bash scripts
 
-
 <p align="center"><a href="https://github.com/nikosT/Gisola"><img src="https://github.com/nikosT/Gisola/raw/main/material/fuze.png" width="80%"/></a></p>
-
-
-## Funding
-* This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/). 
-* This research is cofinanced by Greece and the European Union (European Social Fund—ESF) through the Operational Program "Human Resources Development, Education and Lifelong Learning 2014–2020" in the context of the project “GISOLA: A High Performance Computing application for real-time Moment Tensor inversion" (MIS 5049562).
 
 ## License
 Unless defined otherwise in the files, GPLv3 is set. In any case, it's open-source and free to use.
 
+## Citation
+Nikolaos Triantafyllis, Ioannis E. Venetis, Ioannis Fountoulakis, Erion‐Vasilis Pikoulis, Efthimios Sokos, Christos P. Evangelidis; Gisola: A High‐Performance Computing Application for Real‐Time Moment Tensor Inversion. Seismological Research Letters 2021; doi: https://doi.org/10.1785/0220210153
 
-
-
-
-
-
-
+## Funding
+* This project is implemented with the collaboration of the [Institute of Geodynamics of the National Observatory of Athens (NOA)](https://bbnet.gein.noa.gr/) and the [Seismological Laboratory of the University of Patras (UPSL)](http://seismo.geology.upatras.gr/). 
+* This research is cofinanced by Greece and the European Union (European Social Fund—ESF) through the Operational Program "Human Resources Development, Education and Lifelong Learning 2014–2020" in the context of the project “GISOLA: A High Performance Computing application for real-time Moment Tensor inversion" (MIS 5049562).
