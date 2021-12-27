@@ -15,6 +15,11 @@
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
 
+## Discussion
+
+Concerning support, questions, bug fixes, ideas, and more, follow and submit your post at the GitHub Discussions board here: https://github.com/nikosT/Gisola/discussions
+
+
 ## Contribution <img src="https://freesvg.org/img/1430954247.png" width="2%"/>
 
 You can always contribute to the project by submitting a [Pull Request (PR)](https://github.com/nikosT/Gisola/pulls):
