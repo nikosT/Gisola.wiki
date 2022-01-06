@@ -4,9 +4,6 @@
 </a>
 </p>
 
-## Citation
-Nikolaos Triantafyllis, Ioannis E. Venetis, Ioannis Fountoulakis, Erion‐Vasilis Pikoulis, Efthimios Sokos, Christos P. Evangelidis; Gisola: A High‐Performance Computing Application for Real‐Time Moment Tensor Inversion. Seismological Research Letters 2021; doi: https://doi.org/10.1785/0220210153
-
 ## [Methodology](https://github.com/nikosT/Gisola/wiki/Methodology)
 
 ## [Installation](https://github.com/nikosT/Gisola/wiki/Installation)
@@ -16,6 +13,9 @@ Nikolaos Triantafyllis, Ioannis E. Venetis, Ioannis Fountoulakis, Erion‐Vasili
 ## [Usage](https://github.com/nikosT/Gisola/wiki/Usage)
 
 ## [Modules](https://github.com/nikosT/Gisola/wiki/Modules)
+
+## Citation
+Nikolaos Triantafyllis, Ioannis E. Venetis, Ioannis Fountoulakis, Erion‐Vasilis Pikoulis, Efthimios Sokos, Christos P. Evangelidis; Gisola: A High‐Performance Computing Application for Real‐Time Moment Tensor Inversion. Seismological Research Letters 2021; doi: https://doi.org/10.1785/0220210153
 
 ## Discussion
 
