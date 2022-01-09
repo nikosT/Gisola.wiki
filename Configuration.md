@@ -328,7 +328,7 @@ Inversion:
 
 # This service is used to provide Gisola with a catalog of 
 # seismic events, either for real-time or past-time operation.  
-# FDSNWS-event service can only be used here.
+# Currently, only one FDSNWS-event service can only be used here.
 Event:
   Host: http://eida.gein.noa.gr
 
