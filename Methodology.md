@@ -21,7 +21,7 @@ origin's quality metrics and geographical
 restrictions
 
 ### Select stations' metadata
-* Read Inventory from the [FDSNWS-station](https://www.orfeus-eu.org/data/eida/webservices/station/)and/or file in [https://www.fdsn.org/xml/station/](StationXML) format
+* Read Inventory from the [FDSNWS-station](https://www.orfeus-eu.org/data/eida/webservices/station/) and/or file in [https://www.fdsn.org/xml/station/](StationXML) format
 * Offers multiple sources and prioritization by
 operator and sources redundancy in failover cases
 * Filter inventory based on station priority values,
