@@ -40,14 +40,14 @@ You can always clone `code` and `wiki` repositories by running, respectively:
     ```
 3. Compile our (modified) Axitra program using the `gfortran` compiler (recommended):
     ```bash
-    cd Gisola-main/core/green;
+    cd Gisola/src/core/green;
     make
     ```
     You should see now the `gr_xyz` executable.
 
 4. Compile the enhanced version of ISOLA. Choose one MODEL option according to your preferences:
     ```bash
-    cd Gisola-main/core/inversion;
+    cd Gisola/src/core/inversion;
     make MODEL=openacc # uses nvfortran - GPU with CPU fallback (recommended)
     make MODEL=openmp # uses gfortran - CPU only
     ```
