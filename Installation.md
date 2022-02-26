@@ -35,7 +35,7 @@ You can always clone `code` and `wiki` repositories by running, respectively:
 1. Download and extract the [source code](https://github.com/nikosT/Gisola/archive/refs/heads/main.zip).
 2. Setup Python3 and the associated packages on a conda environment. You will need to source the [environment.yml](https://github.com/nikosT/Gisola/blob/main/environment.yml) inside your conda workspace. From the terminal run:
     ```bash
-    cd Gisola-main;
+    cd Gisola;
     conda env create -f environment.yml
     ```
 3. Compile our (modified) Axitra program using the `gfortran` compiler (recommended):
