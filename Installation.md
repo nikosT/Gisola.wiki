@@ -5,7 +5,7 @@ You can always clone `code` and `wiki` repositories by running, respectively:
 *    `git clone https://github.com/nikosT/Gisola.git`
 *    `git clone https://github.com/nikosT/Gisola.wiki.git`
 
-**If you want to install a stable version, you should choose a release!**
+**If you want to install a stable version, you should choose the latest of the [releases](https://github.com/nikosT/Gisola/releases) and not the main branch!**
 
 ## Hardware Requirements
 * The software is developed in a manner to be able to be deployed from PC/Laptop to High-Performance Servers with or without a GPU device.
